@@ -1,0 +1,17 @@
+\begin{tabular}{lcccc}
+\toprule
+Ranking (margin $z_k-z_j$) & margin AUC, matched$\downarrow$ & margin AUC, unmatched$\downarrow$ & flip@10\%, matched$\uparrow$ & flip@10\%, unmatched$\uparrow$ \\
+\midrule
+\textbf{O class-j matched} & -1.198\,$\pm$\,1.251 & -1.121\,$\pm$\,1.137 & 0.96\,$\pm$\,0.01 & 0.92\,$\pm$\,0.03 \\
+\textbf{O class-j unmatched} & -1.034\,$\pm$\,1.091 & -1.220\,$\pm$\,1.107 & 0.92\,$\pm$\,0.05 & 0.94\,$\pm$\,0.03 \\
+\textbf{N Gauss full (LW)} & -0.851\,$\pm$\,0.839 & -0.999\,$\pm$\,0.902 & 0.87\,$\pm$\,0.04 & 0.88\,$\pm$\,0.06 \\
+\textbf{N Gauss diag} & -0.813\,$\pm$\,0.730 & -0.946\,$\pm$\,0.749 & 0.87\,$\pm$\,0.05 & 0.87\,$\pm$\,0.07 \\
+\textbf{C pixel noise} & -0.081\,$\pm$\,0.268 & -0.089\,$\pm$\,0.136 & 0.43\,$\pm$\,0.20 & 0.48\,$\pm$\,0.13 \\
+\textbf{C affine} & -0.321\,$\pm$\,0.779 & -0.173\,$\pm$\,0.390 & 0.44\,$\pm$\,0.05 & 0.40\,$\pm$\,0.05 \\
+Saliency abs(g) & -0.075\,$\pm$\,0.262 & -0.077\,$\pm$\,0.138 & 0.43\,$\pm$\,0.21 & 0.48\,$\pm$\,0.12 \\
+Gradient x Input & -0.122\,$\pm$\,0.576 & -0.166\,$\pm$\,0.424 & 0.43\,$\pm$\,0.08 & 0.46\,$\pm$\,0.02 \\
+IG black & -0.191\,$\pm$\,0.657 & -0.237\,$\pm$\,0.463 & 0.47\,$\pm$\,0.08 & 0.51\,$\pm$\,0.02 \\
+Expected Gradients & -0.844\,$\pm$\,0.734 & -0.998\,$\pm$\,0.836 & 0.88\,$\pm$\,0.04 & 0.88\,$\pm$\,0.09 \\
+Random & 0.603\,$\pm$\,0.165 & 0.553\,$\pm$\,0.187 & 0.02\,$\pm$\,0.02 & 0.03\,$\pm$\,0.06 \\
+\bottomrule
+\end{tabular}

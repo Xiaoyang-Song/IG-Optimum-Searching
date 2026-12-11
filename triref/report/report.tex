@@ -1,0 +1,695 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,graphicx,booktabs,float,xcolor,enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\graphicspath{{../figures/}}
+\setlist{nosep,leftmargin=1.4em}
+
+\definecolor{howbg}{HTML}{EEF5FD}
+\definecolor{howfr}{HTML}{257DE0}
+\definecolor{keybg}{HTML}{F5F5F5}
+\newenvironment{howto}{\par\smallskip\noindent\begin{lrbox}{0}\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\small\textbf{How to read this figure.}\ }
+  {\end{minipage}\end{lrbox}\fcolorbox{howfr}{howbg}{\usebox{0}}\par\smallskip}
+\newenvironment{takeaway}{\par\smallskip\noindent\begin{lrbox}{0}\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\small\textbf{Takeaway.}\ }
+  {\end{minipage}\end{lrbox}\fcolorbox{gray!60}{keybg}{\usebox{0}}\par\smallskip}
+\newcommand{\N}{\textsf{N}}
+\newcommand{\C}{\textsf{C}}
+\newcommand{\Ob}{\textsf{O}}
+
+\title{Knowledge-Aware Multi-Reference Distributional IG\\[2pt]
+\large Attribution experiments: what was run, what came out, and how to read every figure}
+\author{Implementation report for \texttt{triref/}}
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+This report covers the attribution part of the triple-reference distributional IG
+framework (historical \N, local \C, contrastive \Ob). It describes the implementation and three
+experiments: the synthetic manufacturing regression (PDF Exp.~I), procedurally rendered defect
+images (PDF Exp.~III), and an additional MNIST study. It also reports analytic checks of the
+estimator (PDF Exp.~II).
+\begin{itemize}
+\item \textbf{Exp.~I.} Each knowledge type answers its own question well and the others' badly.
+  \begin{itemize}
+  \item The historical law explains prediction-relevant deviations from routine operation
+  (cosine $0.99$ with the oracle restoration effect, against $0.47$ for zero-baseline IG and $0.24$
+  for Expected Gradients).
+  \item The scale-adjusted local score $S_C(r)$ tracks finite-radius responsiveness where
+  gradients and SmoothGrad fail.
+  \item The matched contrastive law removes context leakage and ranks features almost exactly as
+  well as the oracle-best order. Historical and gradient rankings fail that test completely.
+  \end{itemize}
+\item \textbf{Exp.~III and MNIST.} Matched contrastive references localise defects better than
+standard baselines (crack-mask share $0.48$ against $0.22$--$0.31$). Matching also hides a learned
+background shortcut that unmatched references reveal. That is a change of estimand, not an
+error, and it must be reported. Reference-based IG maps also largely fail a model-randomisation
+sanity check; this is a real limitation.
+\end{itemize}
+All numbers are means over independent seeds with 95\% $t$-intervals (10 seeds for Exp.~I, 5
+for Exp.~III, 3 for MNIST).
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%===========================================================================================
+\section{Reading guide: the three references and the vocabulary used}
+
+\paragraph{The object being computed.} For an input $x$, a scalar score $f$ and a reference law
+$P_k$, the code draws baselines $b^{(1)},\dots,b^{(M)}\sim P_k$. For each one it computes the
+ordinary IG vector $z^{(j)}=\mathrm{IG}(x;b^{(j)})$ with $L$-node midpoint quadrature (PDF
+eq.~22). The cloud $\{z^{(j)}\}$ is a sample from the \emph{attribution law} $\mathcal L_k(x)$. A
+standard IG explanation is a single point; here every feature has a distribution of
+contributions. Every completeness identity holds draw by draw:
+$\sum_i z^{(j)}_i = f(x)-f(b^{(j)})$.
+
+\begin{center}\small
+\begin{tabular}{p{0.11\linewidth}p{0.38\linewidth}p{0.43\linewidth}}
+\toprule
+Knowledge & Reference law $P_k$ & Question it answers \\
+\midrule
+\N\ historical & Routine production (Gaussian fitted to stable history, per context) & ``What about $x$ differs from routine operation \emph{and matters to the prediction}?'' \\
+\C\ local & $x+rU$: feasible perturbations of $x$ at radius $r$ & ``Which features is the model \emph{responsive} to in a physically meaningful neighbourhood?'' \\
+\Ob\ contrastive & Records with outcome in $\mathcal Y^*$ (e.g.\ good parts), optionally matched on context & ``What distinguishes $x$ from the target outcome, \emph{within comparable context}?'' \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Summaries of a law} (PDF eqs.~17--18).
+\begin{itemize}
+\item \emph{mean} $m_{k,i}$: the net signed contribution of feature $i$.
+\item \emph{variance} $v_{k,i}$: how much that contribution varies across reference draws.
+\item \emph{RMS} $R_{k,i}=\sqrt{m_{k,i}^2+v_{k,i}}$: total magnitude without cancellation.
+\item \emph{sign consistency} $\max(\Pr(Z>0),\Pr(Z\le 0))$: how often the sign agrees with the majority sign.
+\item \emph{covariance} $C_k$: co-variation of feature contributions. It satisfies
+$\mathbf 1^\top C_k\mathbf 1=\mathrm{Var} f(B)$ (eq.~20), whereas summing the marginal variances
+does not.
+\end{itemize}
+For local laws the signed mean cancels to first order, so the code uses RMS-type scores. The
+main one is the scale-adjusted RMS sensitivity
+$S_{C,i}(r)=\sqrt{\mathbb E Z_{C,i}^2/\mathbb E[(rU_i)^2]}$ (eq.~8), which tends to
+$|\partial_i f(x)|$ as $r\to 0$.
+
+\paragraph{Colour code used in every bar chart.} \textcolor[HTML]{257DE0}{\textbf{Blue bars}} are
+the knowledge-aware references proposed in the PDF; \textcolor{gray}{\textbf{grey bars}} are
+baselines. Whiskers are 95\% confidence intervals across seeds; seeds are the unit of
+replication, not individual images. In signed attribution maps, \textcolor[HTML]{EC4647}{red}
+means evidence \emph{for} the explained class, \textcolor[HTML]{1757AC}{blue} means evidence
+against it, and grey is zero. Magnitude maps (local RMS, SmoothGrad) use a white-to-blue scale.
+
+\paragraph{Baselines.}
+\begin{itemize}
+\item \emph{Saliency} $|\nabla f(x)|$, \emph{Gradient$\times$Input} $x\odot\nabla f(x)$, and
+\emph{SmoothGrad} (the average gradient under input noise).
+\item \emph{IG zero/black} and \emph{IG mean} (a single baseline at 0 or at the data mean).
+\item \emph{Expected Gradients} (EG): IG averaged over random training inputs. It is
+distributional IG with a generic, knowledge-free reference.
+\item \emph{Finite differences} and \emph{z-score} (tabular only).
+\item \emph{Pooled reference}: one mixture of \N, \C\ and \Ob\ with the knowledge labels discarded
+(PDF eq.~30).
+\end{itemize}
+
+%===========================================================================================
+\section{Estimator verification (PDF Experiment II as unit tests)}
+\texttt{tests/test\_analytic.py} compares Monte Carlo estimates with closed-form truth. All six
+checks pass in about 7\,s.
+\begin{itemize}
+\item \textbf{II-A}, $f=x_1+x_2+x_3$ with $B\sim\mathcal N(0,\mathrm{diag}(.01,4,.01))$: the IG
+law is exactly $\mathcal N((2,2,0),\mathrm{diag}(.01,4,.01))$. Mean, variance, $\Pr(Z>0)$
+($1.00$ against $0.84$ for the two equal-mean features) and the 95\% quantile all match.
+\item \textbf{II-B}, the saturated $\tanh$: the exact components $3[\tanh 3-\tanh B_1]$ and $-0.5rU_2$
+are recovered for $r\in\{0.01,\dots,6\}$. $S_C(0.01)\to 3\,\mathrm{sech}^2 3$, and the
+decomposition of eq.~(6) holds to $10^{-8}$.
+\item \textbf{II-C}, interaction versus dependence: the exact components and eq.~(20) hold. With
+$\gamma=0$ (no interaction) the attribution covariance still equals $\rho$. Correlated
+attributions therefore do not imply synergy.
+\item The linear-Gaussian law of eq.~(21), the curvature mean of eq.~(13), Ledoit-Wolf
+positive-definiteness, and the kernel weights and ESS.
+\end{itemize}
+
+%===========================================================================================
+\section{Experiment I: synthetic manufacturing regression}
+
+\paragraph{Setup.} The oracle is $f^*(x)=x_1+3\tanh(kx_2)+2x_3+4x_4\sigma(-kx_2)+0.5x_1x_5$ with
+$k=2$, where:
+\begin{itemize}
+\item $x_1$ is positioning (cost 5), $x_2$ the fixture offset (saturated near $x_2=3$), $x_3$
+joining, and $x_4$ compensation, which is \emph{gated off} unless the fixture is switched to
+$x_2<0$;
+\item $x_5$ is a material/stiffness context and $x_6$ is a pure nuisance sensor.
+\end{itemize}
+An MLP (3$\times$128, SiLU) is trained on 20{,}000 exploration samples (validation
+$R^2=0.99999$, RMSE $0.017$). Everything is computed for both the oracle $f^*$ and the trained
+model; the two agree closely, so the figures show the trained model. The references use $M=256$
+draws and $L=32$ nodes, with 10 seeds and 400 test points per seed.
+
+%-------------------------------------------------------------------------------------------
+\subsection{I-H: historical reference, explaining deviations from routine}
+Test points are routine runs with random disturbances injected into a random subset of $x_1..x_4$:
+\begin{itemize}
+\item positioning shift $D\in[2,6]$;
+\item fixture drift of $0.5$--$2$, which stays inside the saturated zone and so barely moves $f$;
+\item joining drift;
+\item compensation drift, which is gated off and so does \emph{not} move $f$.
+\end{itemize}
+The ground truth is the oracle \emph{restoration effect}
+$r_i=f^*(x)-\mathbb E_b f^*(x\text{ with }x_i\leftarrow b_i)$, with $b$ drawn from matched history:
+how much the prediction would change if only feature $i$ were restored to routine.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{exp1_hist_trained.png}
+\caption{Historical root-cause attribution. The rows are the noise correlations $\rho=0,0.5,0.9$.}
+\label{fig:hist}
+\end{figure}
+\begin{howto}
+Each row is a correlation level; each bar is a method.
+\emph{Left}: the cosine similarity between the method's attribution vector and the oracle
+restoration-effect vector (1 = perfect agreement in direction and relative size).
+\emph{Middle}: the share of $|$attribution$|$ placed on features whose restoration would \emph{not}
+change the prediction ($|r_i|<0.1$); lower is better.
+\emph{Right}: AUROC for detecting which features were shifted, a \emph{different} question. A
+pure anomaly score (z-score) wins that column by design. It loses the first two columns because
+it flags gated or saturated shifts that do not affect the prediction.
+\end{howto}
+
+\begin{table}[H]\centering\small
+\input{tables/exp1_hist_rho0.0.tex}
+\caption{I-H at $\rho=0$, trained model. ``Gated-$x_4$ share'' is the attribution share given to
+$x_4$ when it was shifted but gated off, which a prediction explanation should leave near 0.
+Bold rows are the \N\ references.}
+\end{table}
+
+\begin{table}[H]\centering\small
+\input{tables/exp1_hist_dist.tex}
+\caption{Distributional diagnostics of the historical law. ``Cov err'' is the relative Frobenius
+error of the attribution covariance under a Gaussian reference compared with the empirical
+historical pool. Sign consistency is reported separately for prediction-relevant and irrelevant
+features.}
+\end{table}
+
+\begin{takeaway}
+\begin{itemize}
+\item The historical reference produces explanations that agree with the oracle restoration
+effect (cosine $0.99$, top-1 $0.98$) and puts only $\sim$10\% of its mass on irrelevant features.
+\item Zero-baseline IG blames routine settings ($x_2=3$, $x_3=1$) that are nonzero but normal
+(50\% irrelevant share). Expected Gradients over the broad exploration data is worse (63\%), and
+so is the pooled N+C+O reference (67\%): \textbf{discarding the knowledge labels destroys the
+explanation}.
+\item \textbf{Honest caveat.} Because the history is narrow (sd $0.1$) and $f$ is nearly additive
+there, the distributional mean is almost identical to single-baseline IG at $\mu_N$, and to
+Gradient$\times(x-\mu_N)$. The added value of the law is in its \emph{second-order}
+information:
+  \begin{itemize}
+  \item sign consistency is $0.94$ on relevant features and $0.77$ on irrelevant ones, which
+  separates them without any oracle;
+  \item a diagonal Gaussian gets the attribution covariance wrong by 35\% at $\rho=0.5$ and 55\%
+  at $\rho=0.9$, against 4--5\% for the full Gaussian. This supports the PDF's advice to use full
+  or shrinkage covariance when dependence matters.
+  \end{itemize}
+\end{itemize}
+\end{takeaway}
+
+%-------------------------------------------------------------------------------------------
+\subsection{I-L: local reference, responsiveness at finite radius}
+The neighbourhood is the engineering-intervention box
+$B=x+rU$, $U\sim\mathrm{Unif}[-1,1]$ on $x_1..x_4$, truncated to the feasible ranges; $x_5$ and
+$x_6$ are fixed. The ground truth is the oracle response to permitted single-feature actions at
+the same scale, $T_i(r)$. The points come in two strata: \emph{saturated} ($x_2\in[2,3.8]$, where
+the fixture and compensation gradients vanish) and \emph{responsive} ($x_2\approx 0$).
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.83\linewidth]{exp1_local_spearman.png}
+\caption{The per-point Spearman rank correlation between each score and the oracle finite-radius
+response, as a function of the radius $r$.}
+\end{figure}
+\begin{howto}
+The $x$-axis is the neighbourhood radius on a log scale; the $y$-axis is how well the score
+ranks the four actionable features against the oracle's response to moves of that size (1 =
+perfect). At tiny $r$ all scores coincide, because they all reduce to $|\nabla f|$. As $r$ grows
+the question becomes ``what happens if I move this feature by about $r$'', and pointwise
+gradients stop being informative. The solid blue line ($S_C$) should stay high. The pink dotted
+line (one-at-a-time finite differences) is almost a restatement of the ground truth and acts as
+a near-ceiling.
+\end{howto}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{exp1_local_x0_curves.png}
+\caption{At $x^0=(4,3,1,0,1,0)$, per-feature $S_C(r)$ (solid) against the oracle response
+(dotted), for saturation steepness $k\in\{0.5,\dots,8\}$. Arrows show $|\nabla f(x^0)|$.}
+\end{figure}
+\begin{howto}
+Each colour is a feature. The left-pointing arrows are the pointwise gradient: for $x_2$
+(orange) and $x_4$ (yellow) they sit at essentially zero when $k\ge 2$, so a gradient method
+calls these features irrelevant. Following the solid curves to the right shows $S_C$ rising
+steeply once the radius is large enough to leave the saturated plateau. The fixture becomes the
+\emph{most} responsive feature at $r\approx 3$. Steeper saturation (larger $k$) pushes the
+take-off to larger radii. The dotted oracle curves rise at the same place: $S_C$ correctly
+reports \emph{finite-radius} responsiveness that the gradient misses. $S_C$ for $x_4$ rises
+along with $x_2$ even though $x_4$ alone does nothing at $x_2=3$; that is the joint (gated)
+neighbourhood at work.
+\end{howto}
+
+\begin{table}[H]\centering\small
+\input{tables/exp1_local_responsive.tex}
+\caption{Spearman with the oracle response, responsive stratum, trained model.}
+\end{table}
+
+\begin{takeaway}
+\begin{itemize}
+\item $S_C(r)$ stays at Spearman $\ge 0.92$ up to $r=2$ in both strata; $|$gradient$|$ falls to
+$0.77$ and SmoothGrad to $0.71$.
+\item At the largest radii $S_C$ ($0.94$ saturated, $0.79$ responsive at $r=4$) is level with the
+one-at-a-time finite-difference near-ceiling.
+\item The unscaled RMS $R_C$ and the SmoothGrad RMS degrade badly at large $r$. Scale
+adjustment (eq.~8) is what makes the local score usable across radii.
+\item The signed local mean $|m_C|$ is a poor score (Spearman $0.4$--$0.6$). For nonlinear $f$ it
+is $O(r^2)$ curvature (eq.~13), not responsiveness.
+\end{itemize}
+\end{takeaway}
+
+%-------------------------------------------------------------------------------------------
+\subsection{I-C: contrastive reference, matched outcome contrast}
+Test points are disturbed defective runs ($f\approx 7$--$14$). The desired outcome set is
+$|Y|\le 0.25$, taken from a record pool of history, alternative trials and disturbed runs.
+The pool has a deliberate context imbalance: only 20\% of the trials use material $M=1$. The
+matching variants are:
+\begin{itemize}
+\item unmatched;
+\item hard match on the material context $M$;
+\item hard $M$ plus a soft Gaussian kernel on the upstream disturbance $x_1$, with bandwidth $h$.
+\end{itemize}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{exp1_contrastive.png}
+\caption{Left and middle: the oracle transplant test. Right: context leakage as a function of the
+matching scheme (with the ESS below each group).}
+\end{figure}
+\begin{howto}
+\emph{Transplant test (left and middle).} Each method ranks the four actionable features. Then,
+for every point, the method's top-1, top-2, \ldots\ features are copied from the \emph{same} set
+of matched good references. The oracle $|f^*|$ (distance to the target 0) is measured after each
+step, and the AUC is normalised by $|f^*(x)|$. Lower means the ranking finds the changes that
+actually fix the part sooner. Because every method uses identical destinations, only the ranking
+is compared. ``Oracle-best order'' is the best of all 24 orderings, a floor.
+\emph{Right panel.} The share of the total $|$mean IG$|$ that lands on the context $x_5$
+(orange), on the upstream disturbance $x_1$ (yellow), and on the mechanism features $x_2,x_3,x_4$
+(blue). A within-context explanation should put nearly everything on the mechanism. ESS is the
+effective number of reference records that remain after weighting.
+\end{howto}
+
+\begin{table}[H]\centering\small
+\input{tables/exp1_contrast_match.tex}
+\caption{Matching diagnostics (ESS, absolute balance gap between $x$ and the weighted pool) and
+attribution shares, trained model.}
+\end{table}
+
+\begin{table}[H]\centering\small
+\input{tables/exp1_transplant.tex}
+\caption{Transplant AUC (rankings from the trained model, evaluated on the oracle).}
+\end{table}
+
+\begin{takeaway}
+\begin{itemize}
+\item Hard matching on $M$ cuts the context share from 8\% to 1.4\%; adding soft matching on
+$x_1$ cuts the disturbance share from 10\% to 1--2\%. The mechanism share rises from 0.83 to 0.97.
+\item There is a clear bias--variance trade-off. Smaller $h$ gives better balance but a smaller
+ESS (16 at $h=0.25$ against 69 at $h=2$), so ESS should always be reported.
+\item In the transplant test the matched contrastive rankings are within $0.002$--$0.012$ of the
+oracle-best order. Matched beats unmatched by a paired $0.023\pm0.002$ across seeds; the
+difference is small but consistent.
+\item The historical reference, IG at $\mu_N$, $|$gradient$|$ and SmoothGrad are \emph{no better
+than doing nothing} (AUC $\approx 0.9$--$1.0$, worse than random ordering). They rank $x_1$ and
+$x_3$ first, because the fixture and compensation look irrelevant locally and in routine history.
+\item This is the clearest evidence for H1: the three knowledge types are \textbf{not
+interchangeable}.
+\end{itemize}
+\end{takeaway}
+
+%-------------------------------------------------------------------------------------------
+\subsection{I-D: the full representation $\mathfrak A(x^0)$ and estimator diagnostics}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{exp1_x0_matrix_trained.png}
+\caption{The feature-by-knowledge summary at $x^0$ (trained model, $M=4096$, $L=64$).}
+\end{figure}
+\begin{howto}
+Each column is one reference law: historical, local boxes at $r=0.1,1,3$, contrastive matched to
+the desired, positive-defect and negative-defect outcomes, and the pooled mixture with labels
+discarded. Each row is a feature. The four panels show the mean, variance, RMS and
+$\Pr(Z_{k,i}>0)$ of the attribution law; numbers are printed in the cells. Blank cells in the
+last panel mean ``undefined'': the reference never moves that feature, so its IG is identically
+zero.
+
+Reading down a column gives one explanation. Reading across a row shows how the role of a
+feature depends on the question asked:
+\begin{itemize}
+\item $x_1$ carries the whole historical explanation ($m_N=6$, since $x^0$ is a positioning
+disturbance), but it is almost invisible in the contrastive columns, because matching neutralises
+it.
+\item $x_2$ (fixture) is zero historically, grows with the local radius (variance $1.1$ at $r=3$),
+and dominates the desired contrast ($m_O=8.4$).
+\item Against the \emph{positive-defect} outcome everything is near zero, because $x^0$ \emph{is}
+a positive defect.
+\item The pooled column mixes these into an uninterpretable average.
+\end{itemize}
+\end{howto}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.36\linewidth]{exp1_joint_x2_x4.png}\hfill
+\includegraphics[width=0.62\linewidth]{exp1_convergence.png}
+\caption{Left: the joint law of the $(x_2,x_4)$ contributions under the matched desired reference.
+Right: Monte Carlo ($M$) and quadrature ($L$) convergence of the mean, variance and completeness.}
+\end{figure}
+\begin{howto}
+\emph{Left.} Each dot is one reference draw. The two contributions are almost perfectly
+correlated ($r=0.99$): good references achieve the target by switching the fixture \emph{and}
+compensating together, so the IG law records the coordinated change.
+Equation~(20) makes this concrete at $x^0$. The marginal variances sum to $2.6$, yet
+$\mathrm{Var} f(B)=0.013$ (the identity $\mathbf 1^\top C\mathbf 1 = 0.013$ holds exactly), so
+the per-feature variances cancel through covariance. Reporting only marginal variances would
+badly overstate how uncertain the total contrast is.
+\emph{Right.} Error against a high-accuracy reference ($M=8192$, $L=256$).
+\begin{itemize}
+\item The mean error is driven by $L$ until $L\approx 32$, then by $M$ (0.3\% at $M=2048$).
+\item The variance error falls like $1/\sqrt M$ (15\% at $M=32$, 1.5\% at $M=2048$).
+\item The completeness residual drops from $2.75$ at $L=4$, where the path through the saturated
+region is badly under-resolved, to $10^{-4}$ at $L=32$.
+\end{itemize}
+$L=32$ is therefore adequate for this model; $M$ should be set by the precision needed on
+\emph{variances}, not means.
+\end{howto}
+
+%===========================================================================================
+\section{Experiment III: controlled defect-image classification}
+
+\paragraph{Setup.} A differentiable renderer produces $64\times64$ grey images of a round
+component:
+\begin{itemize}
+\item latents control position, size, gain, illumination gradient, texture, background level
+(dark or bright mode) and sensor noise;
+\item a crack (a dark line segment) or a pore (a dark disk) may be present, with exact masks.
+\end{itemize}
+The classes are acceptable, crack and pore. Two CNNs are trained per seed (5 seeds):
+\begin{itemize}
+\item a \emph{balanced} CNN, with the background independent of the class;
+\item a \emph{biased} CNN, trained with $P(\text{bright}\mid\text{crack})=0.97$. It is tested on
+balanced images and on \emph{shifted} images, where the correlation is reversed.
+\end{itemize}
+The crack logit of 60 correctly classified crack images per condition is explained with $M=64$
+and $L=32$. For every reference the relative completeness residual and the relative eq.~(20)
+error are at most 0.3\% (the largest is the diagonal pixel Gaussian).
+
+\begin{table}[H]\centering\small
+\input{tables/exp3_models.tex}
+\caption{CNN accuracy. The biased model reaches 0.95 in distribution but 0.81 on balanced and 0.67 on
+shifted test images: it has learned a real background shortcut.}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{exp3_examples_balanced_model_balanced_test.png}
+\caption{Example crack images and attribution maps (balanced model).}
+\end{figure}
+\begin{howto}
+Column~1 is the image and column~2 the true crack mask. Signed maps (mean IG) are red for
+evidence of a crack and blue for evidence against. Local references (\C) and SmoothGrad are
+magnitude maps (RMS), in blue. Compare how tightly each map hugs the mask.
+\begin{itemize}
+\item The exact defect-free counterfactual is the theoretical ideal: it differs from $x$ only in
+the crack, so all IG mass must lie on the crack.
+\item The matched acceptable reference approaches it without needing the counterfactual.
+\item The unmatched references (historical, unmatched acceptable, EG) add a ring of attribution on
+the component edge and background, because they differ in position and lighting.
+\item IG with a black baseline smears attribution over the whole bright component.
+\item The local sensor-noise RMS shows where the model is sensitive, not what the crack
+contributes.
+\end{itemize}
+\end{howto}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{exp3_metrics.png}
+\caption{Localisation, background share and edit faithfulness for the three model/test conditions.}
+\end{figure}
+\begin{howto}
+\emph{Column 1}: the fraction of $|$attribution$|$ inside the crack mask. A higher value means
+better physical localisation; it is \emph{not} proof of faithfulness.
+\emph{Column 2}: the AUROC of per-pixel $|$attribution$|$ for separating crack pixels from all
+others.
+\emph{Column 3}: the fraction on the background.
+\emph{Column 4}: \emph{edit faithfulness}. For each controlled latent edit (remove the defect,
+flip the background, change the illumination, change the texture), the attribution mass in the
+pixels that the edit changes is correlated across images with the actual logit change; the four
+edits are then averaged. A higher value means the attribution predicts where the model's output
+really responds.
+\end{howto}
+
+\begin{table}[H]\centering\small
+\input{tables/exp3_balanced.tex}
+\caption{Balanced model, balanced test. Bold rows are the knowledge-aware references.}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.78\linewidth]{exp3_background_reliance.png}
+\caption{Does the explanation expose the background shortcut?}
+\end{figure}
+\begin{howto}
+For each method and condition the plot shows the Pearson correlation, across images, between the
+\emph{signed attribution summed over the background} and the logit change produced by flipping
+the background. A method that reveals the shortcut should show a much larger correlation for the
+biased model (orange, green) than for the balanced model (blue). Bars near 0 in every condition
+mean the method structurally cannot see background reliance.
+\end{howto}
+
+\begin{table}[H]\centering\small
+\input{tables/exp3_bg.tex}
+\caption{The background-edit correlation by condition.}
+\end{table}
+
+\begin{takeaway}
+\begin{itemize}
+\item \textbf{Localisation.} The matched contrastive reference places 48\% of attribution in the
+mask (AUROC 0.95, pointing game 0.99). The baselines place 16--31\%: IG-black 27\%, EG 29\%,
+saliency 22\%. The exact counterfactual reaches 99\% and the defect-adjustment local reference
+91\%, but both only move the defect, so they localise \emph{by construction}.
+\item \textbf{Shortcut detection.} For the biased model the unmatched references (historical,
+unmatched acceptable, EG, mean-image IG) track the background effect strongly ($r\approx 0.82$--$0.87$,
+up from $\approx 0.33$ for the balanced model). They \emph{do} reveal the shortcut.
+\item The matched reference only partly reveals it ($r=0.38$), and the exact counterfactual not
+at all ($r\approx 0$). Matching on the background removes it from the explained contrast. This is
+the PDF's point that matching \emph{changes the estimand}: a matched explanation must not be used
+to audit for nuisance reliance.
+\item The knowledge types are complementary. Use \Ob-matched to answer ``what makes this a
+crack?'' and \N\ or \Ob-unmatched to ask ``does the model rely on context?''.
+\item Edit faithfulness is similar ($\approx 0.5$) for most reference-based methods, with
+\Ob-matched highest (0.55). Gradient-type maps are clearly worse (0.23--0.32), except SmoothGrad
+(0.50).
+\item \textbf{Caveat.} With the PDF's definitions, the ``historical acceptable production'' and
+``unmatched acceptable contrast'' laws are the same distribution here; their maps correlate at
+$0.85$ and their metrics coincide. They would separate only if the history contained defects at
+production rates, or had a different nuisance distribution.
+\end{itemize}
+\end{takeaway}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{exp3_examples_biased_model_shifted_test.png}
+\caption{Biased model on shifted (dark-background) crack images.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.5\linewidth]{exp3_distributional_maps.png}
+\caption{The distributional maps for one image: the mean, the standard deviation and
+$\Pr(Z>0)$ under three references.}
+\end{figure}
+\begin{howto}
+The mean is the usual IG map. The \emph{std} map shows where the explanation depends on
+\emph{which} reference was drawn. For unmatched references it is large on the component edge and
+background, which is reference-induced variation, not crack evidence. The $\Pr(Z>0)$ map shows
+sign reliability: crack pixels are consistently red ($\approx 1$), while edge pixels flip sign
+from draw to draw ($\approx 0.5$). Pixels that are deep red in the mean but near 0.5 in
+$\Pr(Z>0)$ should not be trusted.
+\end{howto}
+
+\begin{table}[H]\centering\small
+\input{tables/exp3_margin.tex}
+\caption{The crack-versus-pore margin $z_{crack}-z_{pore}$ with opposing-class (pore) references.
+The ``exact counterfactual'' replaces the crack with a pore at the same location.}
+\end{table}
+
+%===========================================================================================
+\section{MNIST}
+\paragraph{Setup.} A small SiLU CNN reaches 98.9\% test accuracy. For 100 correctly classified
+test digits per seed (3 seeds), the explained class is $k$ (the prediction) and $j$ is the
+runner-up class. The references are:
+\begin{itemize}
+\item \N: a population Gaussian over the training digits (full Ledoit-Wolf covariance, or diagonal);
+\item \C: pixel noise ($\sigma=0.15$) and small affine ``handwriting'' perturbations;
+\item \Ob: class-$j$ digits, unmatched or matched on style (ink mass, centroid, slant, width,
+height; mean ESS $79$).
+\end{itemize}
+Completeness and eq.~(20) hold to better than $10^{-3}$ relative.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{mnist_examples.png}
+\caption{Example maps (logit $z_k$, except for the last column, which explains the margin $z_k-z_j$).}
+\end{figure}
+\begin{howto}
+The title gives the predicted class $k$ and the runner-up $j$. Signed maps are red for evidence
+of $k$. The \Ob\ matched maps highlight the strokes that distinguish a $k$ from a \emph{similar}
+$j$. The last column explains the margin directly, so it answers ``why $k$ and not $j$''.
+\end{howto}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{mnist_deletion.png}
+\caption{Deletion test with three ``removal'' fills.}
+\end{figure}
+\begin{howto}
+Pixels are removed in order of attribution (top 1\%, 2\%, \ldots, 50\%) and replaced by a fill
+value; the bar shows the average remaining probability $p_k$ relative to the original (lower is
+better). The three panels use different fills: black, a blurred copy of the digit, and the mean
+digit. Compare the \emph{ranking} of methods across panels rather than the absolute values.
+\end{howto}
+
+\begin{table}[H]\centering\small
+\input{tables/mnist_main.tex}
+\caption{MNIST: deletion AUC by fill, the randomisation sanity check (Spearman between the maps
+of the trained and a randomly initialised model; lower is better), and reference-resampling
+stability (top-5\% Jaccard between two independent reference draws).}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{mnist_flip.png}
+\caption{The contrastive flip test on the margin $z_k-z_j$.}
+\end{figure}
+\begin{howto}
+Pixels are ranked by each method's attribution of the margin. The top pixels are then
+\emph{inserted from class-$j$ donors}, and the bars report the average normalised margin (left
+and middle; lower and negative is better) and how often the prediction flips to $j$ after 10\% of
+the pixels (right). There are two donor sets: matched class-$j$ digits and unmatched ones.
+\end{howto}
+
+\begin{table}[H]\centering\small
+\resizebox{\linewidth}{!}{\input{tables/mnist_flip.tex}}
+\caption{The flip test.}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth]{mnist_sanity_stability.png}\\
+\includegraphics[width=0.46\linewidth]{mnist_disagreement.png}\hfill
+\includegraphics[width=0.46\linewidth]{mnist_distributional_maps.png}
+\caption{Top: the randomisation sanity check and reference-resampling stability. Bottom left:
+Spearman agreement between $|$attribution$|$ maps from different knowledge types. Bottom right:
+the mean, std and $\Pr(Z>0)$ maps for one digit.}
+\end{figure}
+\begin{howto}
+\emph{Sanity check}: a map that barely changes when the network's weights are replaced by random
+ones (high Spearman) is explaining the input and reference rather than the model.
+\emph{Stability}: if two independent draws of $M=64$ references give the same top-5\% pixels, the
+Monte Carlo estimate is stable at that $M$.
+\emph{Disagreement matrix}: values near 1 mean two knowledge types give the same explanation;
+values near 0 mean they carry different information.
+\end{howto}
+
+\begin{takeaway}
+\begin{itemize}
+\item \textbf{Fill--reference coupling.} The deletion winner changes with the fill. With a black
+fill, IG-black wins (0.32); with the mean-digit fill, the population Gaussian, mean-image IG and
+EG win (0.36--0.37); and with the blur fill, mean-image IG and the diagonal Gaussian win (0.57--0.58). A deletion score
+largely measures how close the fill is to the method's reference. One deletion number should not
+be read as ``faithfulness''.
+\item \textbf{Contrastive flip.} The class-$j$ references beat every baseline by a wide margin.
+Inserting 10\% of the pixels flips 92--96\% of the predictions to $j$, against 43--51\% for the
+gradient and black-IG rankings. Matched beats unmatched with matched donors (96\% against 92\%),
+and the reverse holds with unmatched donors. That symmetry exposes a circularity: each reference
+is best on donors drawn from its own law. EG and the population Gaussian are also strong (87--88\%).
+\item \textbf{Sanity check (a limitation).} Maps from structured references stay largely the same
+under a randomised model: Spearman 0.96 for \Ob-matched, 0.86 for \N, 0.91 for EG and 0.99 for
+IG-black and Gradient$\times$Input. Only saliency (0.08) and the local pixel-noise RMS (0.10)
+change. Mean IG maps are dominated by the displacement $x-b$, so a \emph{visual} map does not by
+itself prove model dependence. The quantitative model-response tests above remain the evidence.
+\item \textbf{Non-redundancy.} The pixel-noise local maps disagree with everything else
+(Spearman 0.07--0.50), so local sensitivity is genuinely different information. The affine local
+maps agree more (0.62--0.77), because affine moves displace whole strokes. \N\ and EG are nearly the same
+(0.92), as expected, since both are population references.
+\end{itemize}
+\end{takeaway}
+
+%===========================================================================================
+\section{Overall conclusions, mapped to the PDF's hypotheses}
+\begin{description}
+\item[H1, complementary knowledge-specific roles: supported.] Each reference type wins on the
+oracle test matching its question and fails the others.
+  \begin{itemize}
+  \item Historical: restoration cosine $0.99$, but no better than doing nothing in the transplant
+  test.
+  \item Matched contrastive: within $0.004$ of the oracle-best transplant order.
+  \item Local $S_C$: the best large-radius responsiveness ranking among the attribution and
+  gradient scores, level with the finite-difference near-ceiling.
+  \end{itemize}
+  Pooling the three laws with labels discarded is worse than every separated law on its own task.
+\item[H2, distributional moments reveal information hidden by the mean: partly supported.]
+  \begin{itemize}
+  \item Sign consistency separates relevant from irrelevant features (0.94 against 0.77).
+  \item Covariance matters: the eq.~(20) cancellation at $x^0$ (marginal variance sum 2.6 against
+  a total of 0.013), the $x_2$--$x_4$ coupling ($r=0.99$), and a 55\% covariance error for the
+  diagonal Gaussian.
+  \item std and $\Pr(Z>0)$ maps flag unreliable pixels.
+  \item On the historical root-cause task, however, the distributional \emph{mean} adds nothing
+  over IG at the historical mean when the reference is narrow and the model locally near-additive.
+  \end{itemize}
+\item[Matching: confirmed as a change of estimand.] It removes context leakage (Exp.~I) and
+improves localisation (Exp.~III), but it hides nuisance shortcuts. Report matched and unmatched
+contrasts side by side, together with the ESS.
+\item[Limitations.]
+  \begin{itemize}
+  \item Some metrics favour the method whose reference resembles the evaluation fill or donor
+  (deletion, flip). They are reported with that caveat.
+  \item Reference-based maps largely fail the randomisation sanity check.
+  \item Exp.~III's historical and unmatched contrastive laws coincide under the PDF's definitions.
+  \item The optimisation extension and PPO (PDF \S8) were not implemented.
+  \end{itemize}
+\end{description}
+
+\section{Changes and gap-filling relative to the PDF}
+\begin{enumerate}
+\item The PDF's validation targets were qualitative. The concrete ground truths used here are the
+oracle restoration effect (H), the finite-radius single-feature response (L), the transplant test
+(C), and latent-edit faithfulness and masks (III).
+\item Exp.~I fills in details the PDF leaves open:
+  \begin{itemize}
+  \item the alternative-trial pool: 20\% unswitched trials, $J\sim U[0,2]$, $A\sim U[-3,0.5]$;
+  \item a context imbalance of $P(M{=}1)=0.2$;
+  \item uniform exploration data.
+  \end{itemize}
+\item $x_5$ is \emph{not} centred ($M\in\{0,1\}$ as in the PDF's $x^0$), despite the phrase
+``centred stiffness descriptor''.
+\item Routine production has $f^*\approx5$, not 0. This follows the PDF's own generator and was
+kept on purpose.
+\item The local neighbourhood scale matrix is $D=I$, with box truncation to the feasible ranges.
+The $k$-sweep is done for the oracle only.
+\item The upstream disturbance $x_1$ is matched \emph{softly}. The PDF lists it as a hard
+constraint, but exact matching on a continuous variable has no support.
+\item Exp.~III uses a bias strength of 0.97, because 0.9 produced no measurable shortcut. Defect
+contrast is $[0.08,0.5]$ so that faint defects exist. The exact counterfactual was added as an
+upper bound.
+\item The CNNs use SiLU and average pooling, so the gradient-Lipschitz assumption of \S3.3 is
+plausible. BatchNorm acts as a fixed affine map at evaluation time.
+\item MNIST is an addition.
+\end{enumerate}
+
+\section{Reproducing}
+\small
+\begin{verbatim}
+PY=/home/xysong/.conda/envs/RL/bin/python;  cd triref       # run on a GPU node (gl1002)
+$PY tests/test_analytic.py            # 6 analytic checks, ~7 s
+$PY exp1_manufacturing.py --seeds 10  # ~9 min (V100)
+$PY exp3_images.py --seeds 5          # ~19 min
+$PY exp_mnist.py --seeds 3            # ~5 min
+$PY report/make_tables.py && cd report && pdflatex report.tex && pdflatex report.tex
+\end{verbatim}
+Every script accepts \texttt{--replot} to redraw figures from the saved \texttt{results/}.
+The GPU on gl1002 runs in exclusive-process mode, so run the scripts one after another.
+
+\end{document}

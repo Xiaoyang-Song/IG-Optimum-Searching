@@ -1,0 +1,5297 @@
+{
+ "models": {
+  "balanced": {
+   "val_acc": [
+    0.9344000577926636,
+    0.013898871140318098,
+    5
+   ],
+   "test_bal_acc": [
+    0.9289999961853027,
+    0.017900347206720985,
+    5
+   ],
+   "test_shift_acc": [
+    0.9315999984741211,
+    0.00990912940907216,
+    5
+   ],
+   "shift_per_class": {
+    "acceptable": [
+     0.9650654077529908,
+     0.015036286412833983,
+     5
+    ],
+    "crack": [
+     0.9462332367897034,
+     0.019528602259048428,
+     5
+    ],
+    "pore": [
+     0.8836344480514526,
+     0.027382477495693128,
+     5
+    ]
+   }
+  },
+  "biased": {
+   "val_acc": [
+    0.9461000442504883,
+    0.0068206694903526835,
+    5
+   ],
+   "test_bal_acc": [
+    0.8047333240509034,
+    0.021449230809445493,
+    5
+   ],
+   "test_shift_acc": [
+    0.6675999999046326,
+    0.05178679417428914,
+    5
+   ],
+   "shift_per_class": {
+    "acceptable": [
+     0.6807867527008057,
+     0.0900673155656433,
+     5
+    ],
+    "crack": [
+     0.7178205370903015,
+     0.04951639802838256,
+     5
+    ],
+    "pore": [
+     0.6041817605495453,
+     0.08920350044530227,
+     5
+    ]
+   }
+  }
+ },
+ "conditions": {
+  "balanced model / balanced test": {
+   "crack": {
+    "ess": [
+     136.47034176880484,
+     11.628214867401462,
+     5
+    ],
+    "fx": [
+     22.974727717936037,
+     7.078268978941632,
+     5
+    ],
+    "N hist. latent|completeness": [
+     0.00015016027544334065,
+     3.4102408212663345e-05,
+     5
+    ],
+    "N hist. latent|eq20_rel": [
+     0.0005731438106497915,
+     0.00014566000791171733,
+     5
+    ],
+    "N hist. latent|defect_region_mean": [
+     26.415936037848393,
+     8.222742285036157,
+     5
+    ],
+    "N hist. latent|defect_region_sd": [
+     4.540341903765996,
+     1.3254009581331563,
+     5
+    ],
+    "N hist. latent|bg_region_sd": [
+     1.3820061326026916,
+     0.47999678587174927,
+     5
+    ],
+    "N hist. latent|corr_defect_bg": [
+     -0.17809481858460155,
+     0.06893782839987703,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|completeness": [
+     0.0022612261653072586,
+     0.0028488607873634686,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|eq20_rel": [
+     0.0022667276616247516,
+     0.0012096490180799405,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|defect_region_mean": [
+     11.372795206010341,
+     5.000815521388598,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|defect_region_sd": [
+     3.08214859465758,
+     1.0355040360741383,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|bg_region_sd": [
+     3.245154493649801,
+     1.4617981724339388,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|corr_defect_bg": [
+     -0.10766317281872033,
+     0.08519285103936962,
+     5
+    ],
+    "C sensor noise|completeness": [
+     0.0002019733492124942,
+     7.577946036902722e-05,
+     5
+    ],
+    "C sensor noise|eq20_rel": [
+     0.00019709109882569466,
+     1.6924318618483254e-05,
+     5
+    ],
+    "C sensor noise|defect_region_mean": [
+     -2.3107944556884465,
+     0.8986951607761468,
+     5
+    ],
+    "C sensor noise|defect_region_sd": [
+     3.1780020399888356,
+     1.0716719807526267,
+     5
+    ],
+    "C sensor noise|bg_region_sd": [
+     1.2534406721591949,
+     0.5108361776480334,
+     5
+    ],
+    "C sensor noise|corr_defect_bg": [
+     -0.047005281170568194,
+     0.04388924347663886,
+     5
+    ],
+    "C illumination|completeness": [
+     4.925077309205031e-06,
+     8.043537561383735e-07,
+     5
+    ],
+    "C illumination|eq20_rel": [
+     9.197474890522509e-06,
+     1.0329540966835486e-05,
+     5
+    ],
+    "C illumination|defect_region_mean": [
+     0.013033957914449276,
+     0.031999154158750626,
+     5
+    ],
+    "C illumination|defect_region_sd": [
+     2.1983444718519847,
+     0.7518938554564465,
+     5
+    ],
+    "C illumination|bg_region_sd": [
+     0.420696989428252,
+     0.18786597840347477,
+     5
+    ],
+    "C illumination|corr_defect_bg": [
+     0.21907123047858476,
+     0.11439286943053695,
+     5
+    ],
+    "C translation|completeness": [
+     0.0002021288087659438,
+     2.464249305876829e-05,
+     5
+    ],
+    "C translation|eq20_rel": [
+     0.00024912993090348814,
+     2.924469741348897e-05,
+     5
+    ],
+    "C translation|defect_region_mean": [
+     -1.82379583923767,
+     0.7240618936638945,
+     5
+    ],
+    "C translation|defect_region_sd": [
+     3.7250027304887774,
+     1.2088732349238347,
+     5
+    ],
+    "C translation|bg_region_sd": [
+     0.9086789338290693,
+     0.3648844811560255,
+     5
+    ],
+    "C translation|corr_defect_bg": [
+     -0.03527746545926978,
+     0.07341747231074955,
+     5
+    ],
+    "C defect adjust|completeness": [
+     4.044571726202169e-05,
+     2.6871504406616764e-06,
+     5
+    ],
+    "C defect adjust|eq20_rel": [
+     6.68333204460699e-05,
+     2.068821287103235e-06,
+     5
+    ],
+    "C defect adjust|defect_region_mean": [
+     0.16060520705456532,
+     0.1334697375835098,
+     5
+    ],
+    "C defect adjust|defect_region_sd": [
+     7.267819140752157,
+     2.0732278154632637,
+     5
+    ],
+    "C defect adjust|bg_region_sd": [
+     2.0185907216363485e-06,
+     4.890382879262435e-06,
+     5
+    ],
+    "C defect adjust|corr_defect_bg": [
+     -0.012594922413118183,
+     0.010088648660803112,
+     5
+    ],
+    "O accept. unmatched|completeness": [
+     0.00014974384549229096,
+     3.389899204150149e-05,
+     5
+    ],
+    "O accept. unmatched|eq20_rel": [
+     0.0006069196686576105,
+     0.0002043199751816776,
+     5
+    ],
+    "O accept. unmatched|defect_region_mean": [
+     26.3478681174914,
+     8.084553018542772,
+     5
+    ],
+    "O accept. unmatched|defect_region_sd": [
+     4.581449039379756,
+     1.3703204994474747,
+     5
+    ],
+    "O accept. unmatched|bg_region_sd": [
+     1.3788902402917542,
+     0.49849225818843207,
+     5
+    ],
+    "O accept. unmatched|corr_defect_bg": [
+     -0.20073668915739593,
+     0.071079994246671,
+     5
+    ],
+    "O accept. matched|completeness": [
+     0.00015002083176417121,
+     3.419670149385987e-05,
+     5
+    ],
+    "O accept. matched|eq20_rel": [
+     0.0008679692822065021,
+     0.0004565890035487579,
+     5
+    ],
+    "O accept. matched|defect_region_mean": [
+     26.582714386383692,
+     7.966232728244256,
+     5
+    ],
+    "O accept. matched|defect_region_sd": [
+     3.1915939965844156,
+     0.945872837429277,
+     5
+    ],
+    "O accept. matched|bg_region_sd": [
+     1.0289745337267717,
+     0.39415273575868437,
+     5
+    ],
+    "O accept. matched|corr_defect_bg": [
+     -0.11949865220813079,
+     0.05152653895022174,
+     5
+    ],
+    "O exact counterfactual|completeness": [
+     7.673630335072328e-05,
+     1.096562813836839e-05,
+     5
+    ],
+    "O exact counterfactual|eq20_rel": [
+     NaN,
+     NaN,
+     0
+    ],
+    "O exact counterfactual|defect_region_mean": [
+     25.807215363383296,
+     7.384116828542672,
+     5
+    ],
+    "O exact counterfactual|defect_region_sd": [
+     2.7413087241730715e-06,
+     1.0322606122809971e-06,
+     5
+    ],
+    "O exact counterfactual|bg_region_sd": [
+     1.2825740937749182e-15,
+     3.37845273617296e-15,
+     5
+    ],
+    "O exact counterfactual|corr_defect_bg": [
+     -5.220512139016606e-10,
+     1.5670264469093577e-09,
+     5
+    ],
+    "N hist. latent|mask_mass_abs": [
+     0.31817185486356414,
+     0.03127401283461429,
+     5
+    ],
+    "N hist. latent|bg_mass_abs": [
+     0.28676039901872474,
+     0.05029102289725748,
+     5
+    ],
+    "N hist. latent|pointing_game": [
+     0.9333333333333333,
+     0.02069439997006277,
+     5
+    ],
+    "N hist. latent|mask_auroc": [
+     0.9033653304115129,
+     0.014161838064591412,
+     5
+    ],
+    "N hist. latent|mask_mass_pos": [
+     0.4218796257674694,
+     0.03581664411335055,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|mask_mass_abs": [
+     0.20137926007310547,
+     0.03826802543449061,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|bg_mass_abs": [
+     0.39185876309871676,
+     0.056507143239600745,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|pointing_game": [
+     0.89,
+     0.04764208651645048,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|mask_auroc": [
+     0.8801261625263024,
+     0.019909535737763398,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|mask_mass_pos": [
+     0.24138943341871105,
+     0.06169952850320359,
+     5
+    ],
+    "C sensor noise|mask_mass_abs": [
+     0.16573064389328165,
+     0.010985497182565796,
+     5
+    ],
+    "C sensor noise|bg_mass_abs": [
+     0.2716262867301702,
+     0.03779810292150732,
+     5
+    ],
+    "C sensor noise|pointing_game": [
+     0.7833333333333334,
+     0.04627408508663001,
+     5
+    ],
+    "C sensor noise|mask_auroc": [
+     0.9573818578098316,
+     0.0010555973042659348,
+     5
+    ],
+    "C sensor noise|mask_mass_pos": [
+     0.05570100561230599,
+     0.02461772528236775,
+     5
+    ],
+    "C illumination|mask_mass_abs": [
+     0.22227154416342576,
+     0.015252224763826427,
+     5
+    ],
+    "C illumination|bg_mass_abs": [
+     0.12627554050336282,
+     0.01919565848628727,
+     5
+    ],
+    "C illumination|pointing_game": [
+     0.5433333333333333,
+     0.0796129462699995,
+     5
+    ],
+    "C illumination|mask_auroc": [
+     0.9464787142427614,
+     0.0034068932033598873,
+     5
+    ],
+    "C illumination|mask_mass_pos": [
+     0.20500027457873027,
+     0.017432693152475268,
+     5
+    ],
+    "C translation|mask_mass_abs": [
+     0.5299229157467683,
+     0.037062665390557005,
+     5
+    ],
+    "C translation|bg_mass_abs": [
+     0.1643179910381635,
+     0.02314896553450776,
+     5
+    ],
+    "C translation|pointing_game": [
+     0.9833333333333334,
+     0.035843752180300566,
+     5
+    ],
+    "C translation|mask_auroc": [
+     0.993427312092915,
+     0.001813211523998082,
+     5
+    ],
+    "C translation|mask_mass_pos": [
+     0.5260059839983782,
+     0.03180205585301343,
+     5
+    ],
+    "C defect adjust|mask_mass_abs": [
+     0.9131546781460445,
+     0.00511470193697459,
+     5
+    ],
+    "C defect adjust|bg_mass_abs": [
+     1.8430947119647594e-07,
+     4.495972756389831e-07,
+     5
+    ],
+    "C defect adjust|pointing_game": [
+     1.0,
+     0.0,
+     5
+    ],
+    "C defect adjust|mask_auroc": [
+     0.9988194587411006,
+     9.86818262692637e-05,
+     5
+    ],
+    "C defect adjust|mask_mass_pos": [
+     0.8541152844826382,
+     0.011797004174200104,
+     5
+    ],
+    "O accept. unmatched|mask_mass_abs": [
+     0.3168294189373652,
+     0.032959144973719795,
+     5
+    ],
+    "O accept. unmatched|bg_mass_abs": [
+     0.2864245789001385,
+     0.0512137523473998,
+     5
+    ],
+    "O accept. unmatched|pointing_game": [
+     0.9266666666666665,
+     0.04291282113215136,
+     5
+    ],
+    "O accept. unmatched|mask_auroc": [
+     0.905894846449708,
+     0.013184189597343833,
+     5
+    ],
+    "O accept. unmatched|mask_mass_pos": [
+     0.4199959730853637,
+     0.037495443931231914,
+     5
+    ],
+    "O accept. matched|mask_mass_abs": [
+     0.48129295671979583,
+     0.03158041258076818,
+     5
+    ],
+    "O accept. matched|bg_mass_abs": [
+     0.11391917414963244,
+     0.02185449015905107,
+     5
+    ],
+    "O accept. matched|pointing_game": [
+     0.9866666666666667,
+     0.0173141772280595,
+     5
+    ],
+    "O accept. matched|mask_auroc": [
+     0.948909131709058,
+     0.005353213434387564,
+     5
+    ],
+    "O accept. matched|mask_mass_pos": [
+     0.5990810832381248,
+     0.03384698031537753,
+     5
+    ],
+    "O exact counterfactual|mask_mass_abs": [
+     0.9887715552250544,
+     0.0009593478492060231,
+     5
+    ],
+    "O exact counterfactual|bg_mass_abs": [
+     9.143720672404507e-10,
+     2.470720723280752e-09,
+     5
+    ],
+    "O exact counterfactual|pointing_game": [
+     1.0,
+     0.0,
+     5
+    ],
+    "O exact counterfactual|mask_auroc": [
+     0.9993905922647638,
+     3.4482950387928654e-05,
+     5
+    ],
+    "O exact counterfactual|mask_mass_pos": [
+     0.9981681499878565,
+     0.00045296042743806625,
+     5
+    ],
+    "Saliency abs(g)|mask_mass_abs": [
+     0.2222569524000088,
+     0.015978258342488606,
+     5
+    ],
+    "Saliency abs(g)|bg_mass_abs": [
+     0.22480090479056042,
+     0.03480169361649721,
+     5
+    ],
+    "Saliency abs(g)|pointing_game": [
+     0.7833333333333334,
+     0.06544143871591868,
+     5
+    ],
+    "Saliency abs(g)|mask_auroc": [
+     0.9381291094332223,
+     0.004646654198755502,
+     5
+    ],
+    "Gradient x Input|mask_mass_abs": [
+     0.22499049651126066,
+     0.015308448288001295,
+     5
+    ],
+    "Gradient x Input|bg_mass_abs": [
+     0.12710355123504996,
+     0.019380566350532428,
+     5
+    ],
+    "Gradient x Input|pointing_game": [
+     0.5866666666666667,
+     0.02698219641181179,
+     5
+    ],
+    "Gradient x Input|mask_auroc": [
+     0.9424903441794396,
+     0.003383679033118571,
+     5
+    ],
+    "Gradient x Input|mask_mass_pos": [
+     0.2292740188042323,
+     0.01553512879349399,
+     5
+    ],
+    "SmoothGrad abs(E g)|mask_mass_abs": [
+     0.1687479103729129,
+     0.01739950024420667,
+     5
+    ],
+    "SmoothGrad abs(E g)|bg_mass_abs": [
+     0.34996702790260314,
+     0.03788645022219092,
+     5
+    ],
+    "SmoothGrad abs(E g)|pointing_game": [
+     0.7766666666666667,
+     0.06478371912128199,
+     5
+    ],
+    "SmoothGrad abs(E g)|mask_auroc": [
+     0.9015462476219153,
+     0.013830906380974407,
+     5
+    ],
+    "IG black|mask_mass_abs": [
+     0.2679943662633498,
+     0.027162162035666064,
+     5
+    ],
+    "IG black|bg_mass_abs": [
+     0.1356490084218482,
+     0.028206818692086154,
+     5
+    ],
+    "IG black|pointing_game": [
+     0.7366666666666666,
+     0.08329335315593399,
+     5
+    ],
+    "IG black|mask_auroc": [
+     0.9527690577062412,
+     0.007223591686884978,
+     5
+    ],
+    "IG black|mask_mass_pos": [
+     0.2762670506785313,
+     0.025912025813276184,
+     5
+    ],
+    "IG mean image|mask_mass_abs": [
+     0.3068212722738584,
+     0.031124645397224322,
+     5
+    ],
+    "IG mean image|bg_mass_abs": [
+     0.2873955776418249,
+     0.05089834309873834,
+     5
+    ],
+    "IG mean image|pointing_game": [
+     0.9066666666666666,
+     0.034628354456118976,
+     5
+    ],
+    "IG mean image|mask_auroc": [
+     0.895346827775611,
+     0.014012063492625957,
+     5
+    ],
+    "IG mean image|mask_mass_pos": [
+     0.4079167422403892,
+     0.03536161230145196,
+     5
+    ],
+    "Expected Gradients|mask_mass_abs": [
+     0.28731154109040896,
+     0.0302102403021221,
+     5
+    ],
+    "Expected Gradients|bg_mass_abs": [
+     0.29288080347081025,
+     0.05238794401344069,
+     5
+    ],
+    "Expected Gradients|pointing_game": [
+     0.89,
+     0.042912821132151335,
+     5
+    ],
+    "Expected Gradients|mask_auroc": [
+     0.9036641281495756,
+     0.011364261819573243,
+     5
+    ],
+    "Expected Gradients|mask_mass_pos": [
+     0.3965959579497576,
+     0.03971105006103756,
+     5
+    ],
+    "rank|N hist. latent~C sensor noise": [
+     0.544957854863098,
+     0.02900140457305651,
+     5
+    ],
+    "rank|N hist. latent~O accept. matched": [
+     0.5471823316889104,
+     0.03015088577237591,
+     5
+    ],
+    "rank|N hist. latent~O accept. unmatched": [
+     0.8680658068572399,
+     0.014169317162039263,
+     5
+    ],
+    "rank|N hist. latent~Expected Gradients": [
+     0.8304113348205387,
+     0.008932128341669,
+     5
+    ],
+    "rank|C sensor noise~O accept. matched": [
+     0.6574947944503411,
+     0.02708491174069542,
+     5
+    ],
+    "rank|C sensor noise~O accept. unmatched": [
+     0.5459096105297545,
+     0.029767682592853367,
+     5
+    ],
+    "rank|C sensor noise~Expected Gradients": [
+     0.5654382295564763,
+     0.030438291813764288,
+     5
+    ],
+    "rank|O accept. matched~O accept. unmatched": [
+     0.5474817629639751,
+     0.03156769161981865,
+     5
+    ],
+    "rank|O accept. matched~Expected Gradients": [
+     0.5438195683234524,
+     0.03097234616388182,
+     5
+    ],
+    "rank|O accept. unmatched~Expected Gradients": [
+     0.8304036221486056,
+     0.010014936641907227,
+     5
+    ],
+    "C defect adjust|faith_abs|defect removal": [
+     0.8422784106696307,
+     0.05333520846221396,
+     5
+    ],
+    "C defect adjust|faith_abs|background change": [
+     -0.013283284535554723,
+     0.1011017680126028,
+     5
+    ],
+    "C defect adjust|faith_abs|illumination change": [
+     0.6345095859961102,
+     0.17958743191307697,
+     5
+    ],
+    "C defect adjust|faith_abs|texture change": [
+     0.3827507641011393,
+     0.2199349651706938,
+     5
+    ],
+    "C defect adjust|faith_spearman_abs": [
+     0.4615638690578314,
+     0.1070507144272618,
+     5
+    ],
+    "C defect adjust|faith_sgn|defect removal": [
+     0.3130400075441656,
+     0.18427798447830698,
+     5
+    ],
+    "C defect adjust|faith_sgn|background change": [
+     -0.0009428381040550743,
+     0.11943532354303958,
+     5
+    ],
+    "C defect adjust|faith_sgn|illumination change": [
+     0.02923968358025587,
+     0.2254724821127971,
+     5
+    ],
+    "C defect adjust|faith_sgn|texture change": [
+     0.06573191871158462,
+     0.24762414994955015,
+     5
+    ],
+    "C defect adjust|faith_pearson_sgn": [
+     0.10176719293298775,
+     0.12444983598673155,
+     5
+    ],
+    "C defect adjust|bg_edit_pearson_sgn": [
+     -0.0009428381040550743,
+     0.11943532354303958,
+     5
+    ],
+    "C illumination|faith_abs|defect removal": [
+     0.08132258960822451,
+     0.17118894457305794,
+     5
+    ],
+    "C illumination|faith_abs|background change": [
+     0.17423728813559325,
+     0.17890439617281573,
+     5
+    ],
+    "C illumination|faith_abs|illumination change": [
+     0.410602945262573,
+     0.1378825219364074,
+     5
+    ],
+    "C illumination|faith_abs|texture change": [
+     0.2506474020561268,
+     0.13947614876910863,
+     5
+    ],
+    "C illumination|faith_spearman_abs": [
+     0.22920255626562938,
+     0.12036069990620167,
+     5
+    ],
+    "C illumination|faith_sgn|defect removal": [
+     -0.0036843043659413933,
+     0.1155712002226692,
+     5
+    ],
+    "C illumination|faith_sgn|background change": [
+     0.02110184319984862,
+     0.13714354880109508,
+     5
+    ],
+    "C illumination|faith_sgn|illumination change": [
+     0.0034990877011489173,
+     0.18579731661199064,
+     5
+    ],
+    "C illumination|faith_sgn|texture change": [
+     -0.010426645619969751,
+     0.07239881352470078,
+     5
+    ],
+    "C illumination|faith_pearson_sgn": [
+     0.0026224952287715957,
+     0.02392586415539471,
+     5
+    ],
+    "C illumination|bg_edit_pearson_sgn": [
+     0.02110184319984862,
+     0.13714354880109508,
+     5
+    ],
+    "C sensor noise|faith_abs|defect removal": [
+     0.21778271742150598,
+     0.12541355765228526,
+     5
+    ],
+    "C sensor noise|faith_abs|background change": [
+     0.19783273131425402,
+     0.1165181474913329,
+     5
+    ],
+    "C sensor noise|faith_abs|illumination change": [
+     0.49862739649902765,
+     0.13266310579090934,
+     5
+    ],
+    "C sensor noise|faith_abs|texture change": [
+     0.30780772436788,
+     0.10814263926504979,
+     5
+    ],
+    "C sensor noise|faith_spearman_abs": [
+     0.30551264240066694,
+     0.08964244881971754,
+     5
+    ],
+    "C sensor noise|faith_sgn|defect removal": [
+     0.6750473000644603,
+     0.0934130741383965,
+     5
+    ],
+    "C sensor noise|faith_sgn|background change": [
+     -0.11314180444254322,
+     0.5446012432029621,
+     5
+    ],
+    "C sensor noise|faith_sgn|illumination change": [
+     0.09612006803927253,
+     0.1559758099236117,
+     5
+    ],
+    "C sensor noise|faith_sgn|texture change": [
+     0.02544597639570998,
+     0.14784234443478736,
+     5
+    ],
+    "C sensor noise|faith_pearson_sgn": [
+     0.17086788501422492,
+     0.15354012652098967,
+     5
+    ],
+    "C sensor noise|bg_edit_pearson_sgn": [
+     -0.11314180444254322,
+     0.5446012432029621,
+     5
+    ],
+    "C translation|faith_abs|defect removal": [
+     0.8857571547652128,
+     0.031133733659938587,
+     5
+    ],
+    "C translation|faith_abs|background change": [
+     0.11234231731036401,
+     0.23621946857458412,
+     5
+    ],
+    "C translation|faith_abs|illumination change": [
+     0.6062572936926925,
+     0.1636045770038258,
+     5
+    ],
+    "C translation|faith_abs|texture change": [
+     0.37152542372881364,
+     0.2756525527446379,
+     5
+    ],
+    "C translation|faith_spearman_abs": [
+     0.4939705473742707,
+     0.14182552390507613,
+     5
+    ],
+    "C translation|faith_sgn|defect removal": [
+     -0.1439921937242949,
+     0.3038977026635587,
+     5
+    ],
+    "C translation|faith_sgn|background change": [
+     0.15625109916163155,
+     0.2279557477380412,
+     5
+    ],
+    "C translation|faith_sgn|illumination change": [
+     -0.01941455664391436,
+     0.24112848115656638,
+     5
+    ],
+    "C translation|faith_sgn|texture change": [
+     0.11465631222914799,
+     0.14642932816376847,
+     5
+    ],
+    "C translation|faith_pearson_sgn": [
+     0.026875165255642576,
+     0.11215860583593056,
+     5
+    ],
+    "C translation|bg_edit_pearson_sgn": [
+     0.15625109916163155,
+     0.2279557477380412,
+     5
+    ],
+    "Expected Gradients|faith_abs|defect removal": [
+     0.6623061961656017,
+     0.07545584693037004,
+     5
+    ],
+    "Expected Gradients|faith_abs|background change": [
+     0.2506474020561268,
+     0.1715247067358956,
+     5
+    ],
+    "Expected Gradients|faith_abs|illumination change": [
+     0.7299027507641013,
+     0.11943091230762816,
+     5
+    ],
+    "Expected Gradients|faith_abs|texture change": [
+     0.32860238955265364,
+     0.09741142263352458,
+     5
+    ],
+    "Expected Gradients|faith_spearman_abs": [
+     0.4928646846346208,
+     0.07142588832096328,
+     5
+    ],
+    "Expected Gradients|faith_sgn|defect removal": [
+     0.8853222684085145,
+     0.051639197832531625,
+     5
+    ],
+    "Expected Gradients|faith_sgn|background change": [
+     0.3361540580685423,
+     0.17825082845107862,
+     5
+    ],
+    "Expected Gradients|faith_sgn|illumination change": [
+     0.18855079156742052,
+     0.11163400910456395,
+     5
+    ],
+    "Expected Gradients|faith_sgn|texture change": [
+     0.08643434738763307,
+     0.15208038512813915,
+     5
+    ],
+    "Expected Gradients|faith_pearson_sgn": [
+     0.3741153663580276,
+     0.05266739618924605,
+     5
+    ],
+    "Expected Gradients|bg_edit_pearson_sgn": [
+     0.3361540580685423,
+     0.17825082845107862,
+     5
+    ],
+    "Gradient x Input|faith_abs|defect removal": [
+     0.15416504584606838,
+     0.15876743222889678,
+     5
+    ],
+    "Gradient x Input|faith_abs|background change": [
+     0.19675465407057519,
+     0.16032399893342808,
+     5
+    ],
+    "Gradient x Input|faith_abs|illumination change": [
+     0.31899972214504035,
+     0.10605777069317081,
+     5
+    ],
+    "Gradient x Input|faith_abs|texture change": [
+     0.2516254515143096,
+     0.16883197817120799,
+     5
+    ],
+    "Gradient x Input|faith_spearman_abs": [
+     0.23038621839399837,
+     0.093336051947458,
+     5
+    ],
+    "Gradient x Input|faith_sgn|defect removal": [
+     0.39547593571670736,
+     0.16092334343785386,
+     5
+    ],
+    "Gradient x Input|faith_sgn|background change": [
+     0.21215288937245985,
+     0.2679816997674112,
+     5
+    ],
+    "Gradient x Input|faith_sgn|illumination change": [
+     -0.09142340873607854,
+     0.07584333654858148,
+     5
+    ],
+    "Gradient x Input|faith_sgn|texture change": [
+     -0.057214198997166885,
+     0.10789005045574261,
+     5
+    ],
+    "Gradient x Input|faith_pearson_sgn": [
+     0.11474780433898044,
+     0.07967267907123736,
+     5
+    ],
+    "Gradient x Input|bg_edit_pearson_sgn": [
+     0.21215288937245985,
+     0.2679816997674112,
+     5
+    ],
+    "IG black|faith_abs|defect removal": [
+     0.5863851069741596,
+     0.12104897370075135,
+     5
+    ],
+    "IG black|faith_abs|background change": [
+     0.1898749652681301,
+     0.17532019178328412,
+     5
+    ],
+    "IG black|faith_abs|illumination change": [
+     0.41689358155043077,
+     0.08085333620394286,
+     5
+    ],
+    "IG black|faith_abs|texture change": [
+     0.2777438177271465,
+     0.12908413197933963,
+     5
+    ],
+    "IG black|faith_spearman_abs": [
+     0.36772436787996676,
+     0.04162596423328575,
+     5
+    ],
+    "IG black|faith_sgn|defect removal": [
+     0.3998390369508975,
+     0.19651635179264595,
+     5
+    ],
+    "IG black|faith_sgn|background change": [
+     0.23698117732357163,
+     0.1693876706372161,
+     5
+    ],
+    "IG black|faith_sgn|illumination change": [
+     0.166108547076883,
+     0.11655520046455889,
+     5
+    ],
+    "IG black|faith_sgn|texture change": [
+     -0.01519624629673963,
+     0.08082411519122613,
+     5
+    ],
+    "IG black|faith_pearson_sgn": [
+     0.19693312876365315,
+     0.08066403323291854,
+     5
+    ],
+    "IG black|bg_edit_pearson_sgn": [
+     0.23698117732357163,
+     0.1693876706372161,
+     5
+    ],
+    "IG mean image|faith_abs|defect removal": [
+     0.68684634620728,
+     0.06331466858792717,
+     5
+    ],
+    "IG mean image|faith_abs|background change": [
+     0.2471908863573215,
+     0.15453275797181226,
+     5
+    ],
+    "IG mean image|faith_abs|illumination change": [
+     0.7197110308419006,
+     0.12699526942430145,
+     5
+    ],
+    "IG mean image|faith_abs|texture change": [
+     0.3388274520700195,
+     0.10364919478265476,
+     5
+    ],
+    "IG mean image|faith_spearman_abs": [
+     0.49814392886913045,
+     0.07180164586492249,
+     5
+    ],
+    "IG mean image|faith_sgn|defect removal": [
+     0.8839664156770313,
+     0.05636326334936052,
+     5
+    ],
+    "IG mean image|faith_sgn|background change": [
+     0.34577485344497416,
+     0.16764254461640624,
+     5
+    ],
+    "IG mean image|faith_sgn|illumination change": [
+     0.16478349127815248,
+     0.09048802911129789,
+     5
+    ],
+    "IG mean image|faith_sgn|texture change": [
+     0.09787200032253096,
+     0.13959804704117632,
+     5
+    ],
+    "IG mean image|faith_pearson_sgn": [
+     0.3730991901806723,
+     0.059403759445304745,
+     5
+    ],
+    "IG mean image|bg_edit_pearson_sgn": [
+     0.34577485344497416,
+     0.16764254461640624,
+     5
+    ],
+    "N hist. latent|faith_abs|defect removal": [
+     0.682289524868019,
+     0.0577898322276286,
+     5
+    ],
+    "N hist. latent|faith_abs|background change": [
+     0.2550708530147264,
+     0.1863302386307413,
+     5
+    ],
+    "N hist. latent|faith_abs|illumination change": [
+     0.7553209224784665,
+     0.12653662677506536,
+     5
+    ],
+    "N hist. latent|faith_abs|texture change": [
+     0.3427396499027508,
+     0.11345462271271305,
+     5
+    ],
+    "N hist. latent|faith_spearman_abs": [
+     0.5088552375659906,
+     0.08673303295807337,
+     5
+    ],
+    "N hist. latent|faith_sgn|defect removal": [
+     0.8939511768264415,
+     0.04665030591723048,
+     5
+    ],
+    "N hist. latent|faith_sgn|background change": [
+     0.3324258393889898,
+     0.15745062639392823,
+     5
+    ],
+    "N hist. latent|faith_sgn|illumination change": [
+     0.16992105379157704,
+     0.0956574844971529,
+     5
+    ],
+    "N hist. latent|faith_sgn|texture change": [
+     0.10515134231274795,
+     0.1575946865928194,
+     5
+    ],
+    "N hist. latent|faith_pearson_sgn": [
+     0.37536235307993904,
+     0.053005720912952484,
+     5
+    ],
+    "N hist. latent|bg_edit_pearson_sgn": [
+     0.3324258393889898,
+     0.15745062639392823,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_abs|defect removal": [
+     0.6429230341761601,
+     0.08469139757673817,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_abs|background change": [
+     0.27845512642400666,
+     0.16147922568718362,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_abs|illumination change": [
+     0.7445734926368438,
+     0.11838237447580865,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_abs|texture change": [
+     0.3349374826340651,
+     0.13363358569156752,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_spearman_abs": [
+     0.5002222839677689,
+     0.08927707831745099,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_sgn|defect removal": [
+     0.8845090487740748,
+     0.022997564125375416,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_sgn|background change": [
+     0.09046195477587139,
+     0.1850449580545298,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_sgn|illumination change": [
+     0.159036786489931,
+     0.11779001398312464,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_sgn|texture change": [
+     0.10335455299887295,
+     0.17314557492353466,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_pearson_sgn": [
+     0.30934058575968754,
+     0.05352425245165415,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|bg_edit_pearson_sgn": [
+     0.09046195477587139,
+     0.1850449580545298,
+     5
+    ],
+    "O accept. matched|faith_abs|defect removal": [
+     0.8267407613225899,
+     0.05119705516699394,
+     5
+    ],
+    "O accept. matched|faith_abs|background change": [
+     0.23430953042511815,
+     0.17067600133280605,
+     5
+    ],
+    "O accept. matched|faith_abs|illumination change": [
+     0.7048624617949433,
+     0.1349094152398419,
+     5
+    ],
+    "O accept. matched|faith_abs|texture change": [
+     0.45789385940539046,
+     0.14565924986629664,
+     5
+    ],
+    "O accept. matched|faith_spearman_abs": [
+     0.5559516532370103,
+     0.09325177348619074,
+     5
+    ],
+    "O accept. matched|faith_sgn|defect removal": [
+     0.9710776894192221,
+     0.009677116810921734,
+     5
+    ],
+    "O accept. matched|faith_sgn|background change": [
+     0.24334563419459285,
+     0.10801933877407376,
+     5
+    ],
+    "O accept. matched|faith_sgn|illumination change": [
+     0.17898411861393815,
+     0.09929473186656455,
+     5
+    ],
+    "O accept. matched|faith_sgn|texture change": [
+     0.11046974745773949,
+     0.13577863029115578,
+     5
+    ],
+    "O accept. matched|faith_pearson_sgn": [
+     0.3759692974213732,
+     0.06691052612554374,
+     5
+    ],
+    "O accept. matched|bg_edit_pearson_sgn": [
+     0.24334563419459285,
+     0.10801933877407376,
+     5
+    ],
+    "O accept. unmatched|faith_abs|defect removal": [
+     0.6618949708252293,
+     0.07269438298746123,
+     5
+    ],
+    "O accept. unmatched|faith_abs|background change": [
+     0.22980828007779946,
+     0.19368091668101658,
+     5
+    ],
+    "O accept. unmatched|faith_abs|illumination change": [
+     0.7452848013337039,
+     0.13043352891704124,
+     5
+    ],
+    "O accept. unmatched|faith_abs|texture change": [
+     0.32606835232008896,
+     0.12780966365994761,
+     5
+    ],
+    "O accept. unmatched|faith_spearman_abs": [
+     0.49076410113920543,
+     0.09193353372256408,
+     5
+    ],
+    "O accept. unmatched|faith_sgn|defect removal": [
+     0.8896537936795594,
+     0.05197380599905558,
+     5
+    ],
+    "O accept. unmatched|faith_sgn|background change": [
+     0.3444472892779239,
+     0.17610790874070203,
+     5
+    ],
+    "O accept. unmatched|faith_sgn|illumination change": [
+     0.16965059340764702,
+     0.0957074472683564,
+     5
+    ],
+    "O accept. unmatched|faith_sgn|texture change": [
+     0.10101385757020927,
+     0.16033029656650616,
+     5
+    ],
+    "O accept. unmatched|faith_pearson_sgn": [
+     0.3761913834838349,
+     0.054065809103394355,
+     5
+    ],
+    "O accept. unmatched|bg_edit_pearson_sgn": [
+     0.3444472892779239,
+     0.17610790874070203,
+     5
+    ],
+    "O exact counterfactual|faith_abs|defect removal": [
+     0.9097860516810228,
+     0.0362005979452075,
+     5
+    ],
+    "O exact counterfactual|faith_abs|background change": [
+     0.02853070190401154,
+     0.08326010082741649,
+     5
+    ],
+    "O exact counterfactual|faith_abs|illumination change": [
+     0.6251847735482079,
+     0.1807601504665383,
+     5
+    ],
+    "O exact counterfactual|faith_abs|texture change": [
+     0.38387329813837184,
+     0.246367009599116,
+     5
+    ],
+    "O exact counterfactual|faith_spearman_abs": [
+     0.4868437063179035,
+     0.10883506768116914,
+     5
+    ],
+    "O exact counterfactual|faith_sgn|defect removal": [
+     0.9998989391330051,
+     4.132046111794466e-05,
+     5
+    ],
+    "O exact counterfactual|faith_sgn|background change": [
+     -0.04351906484380831,
+     0.1797558149321508,
+     5
+    ],
+    "O exact counterfactual|faith_sgn|illumination change": [
+     0.18527215598228347,
+     0.094794872650926,
+     5
+    ],
+    "O exact counterfactual|faith_sgn|texture change": [
+     0.09424424629484887,
+     0.1303124671554286,
+     5
+    ],
+    "O exact counterfactual|faith_pearson_sgn": [
+     0.30897406914158226,
+     0.05675297044423498,
+     5
+    ],
+    "O exact counterfactual|bg_edit_pearson_sgn": [
+     -0.04351906484380831,
+     0.1797558149321508,
+     5
+    ],
+    "Saliency abs(g)|faith_abs|defect removal": [
+     0.2071353153653793,
+     0.14976891610982299,
+     5
+    ],
+    "Saliency abs(g)|faith_abs|background change": [
+     0.22181717143651017,
+     0.0869199767321716,
+     5
+    ],
+    "Saliency abs(g)|faith_abs|illumination change": [
+     0.5098416226729647,
+     0.15018398778567857,
+     5
+    ],
+    "Saliency abs(g)|faith_abs|texture change": [
+     0.33552653514865244,
+     0.1136129576737324,
+     5
+    ],
+    "Saliency abs(g)|faith_spearman_abs": [
+     0.3185801611558767,
+     0.08442715344927172,
+     5
+    ],
+    "SmoothGrad abs(E g)|faith_abs|defect removal": [
+     0.8244178938594056,
+     0.0655910565590387,
+     5
+    ],
+    "SmoothGrad abs(E g)|faith_abs|background change": [
+     0.09757154765212561,
+     0.29214691690643146,
+     5
+    ],
+    "SmoothGrad abs(E g)|faith_abs|illumination change": [
+     0.7396499027507643,
+     0.06690969274013697,
+     5
+    ],
+    "SmoothGrad abs(E g)|faith_abs|texture change": [
+     0.3201222561822729,
+     0.28206925729396426,
+     5
+    ],
+    "SmoothGrad abs(E g)|faith_spearman_abs": [
+     0.49544040011114215,
+     0.13645603167762677,
+     5
+    ],
+    "edit|defect removal|mean_abs_delta": [
+     25.448147028287252,
+     7.284550856015767,
+     5
+    ],
+    "edit|background change|mean_abs_delta": [
+     0.7963526547948521,
+     0.5024338169543561,
+     5
+    ],
+    "edit|illumination change|mean_abs_delta": [
+     3.66424654096365,
+     0.5697827207974355,
+     5
+    ],
+    "edit|texture change|mean_abs_delta": [
+     2.472070742547512,
+     0.7639344343094141,
+     5
+    ]
+   },
+   "margin": {
+    "ess": [
+     128.89500232558711,
+     32.784980175090304,
+     5
+    ],
+    "fx": [
+     28.477070654034616,
+     7.397440615173584,
+     5
+    ],
+    "O pore unmatched|completeness": [
+     0.00013153028291223258,
+     3.30799021817222e-05,
+     5
+    ],
+    "O pore unmatched|eq20_rel": [
+     0.00019591764910652877,
+     7.963638434583129e-05,
+     5
+    ],
+    "O pore unmatched|defect_region_mean": [
+     37.06135324239731,
+     9.391321114945363,
+     5
+    ],
+    "O pore unmatched|defect_region_sd": [
+     10.237879427274068,
+     2.4741219907137864,
+     5
+    ],
+    "O pore unmatched|bg_region_sd": [
+     2.4189984500408173,
+     0.7831455349327161,
+     5
+    ],
+    "O pore unmatched|corr_defect_bg": [
+     -0.08651643829148573,
+     0.10164069976792488,
+     5
+    ],
+    "O pore matched|completeness": [
+     0.00012334762223569366,
+     2.2539445239591363e-05,
+     5
+    ],
+    "O pore matched|eq20_rel": [
+     0.00019426382611754893,
+     7.396607349604561e-05,
+     5
+    ],
+    "O pore matched|defect_region_mean": [
+     38.16893629233043,
+     9.362403290662614,
+     5
+    ],
+    "O pore matched|defect_region_sd": [
+     9.290062042077382,
+     2.3930817582579675,
+     5
+    ],
+    "O pore matched|bg_region_sd": [
+     1.674294806321462,
+     0.5576050490991749,
+     5
+    ],
+    "O pore matched|corr_defect_bg": [
+     0.00020616406497235077,
+     0.0340547754406309,
+     5
+    ],
+    "O pore exact counterfactual|completeness": [
+     0.00010613468472911336,
+     3.0901888512364406e-05,
+     5
+    ],
+    "O pore exact counterfactual|eq20_rel": [
+     NaN,
+     NaN,
+     0
+    ],
+    "O pore exact counterfactual|defect_region_mean": [
+     43.04211063424746,
+     10.357148343259016,
+     5
+    ],
+    "O pore exact counterfactual|defect_region_sd": [
+     4.275971918351237e-06,
+     1.1593160518622818e-06,
+     5
+    ],
+    "O pore exact counterfactual|bg_region_sd": [
+     7.705073589408469e-16,
+     1.857681924257045e-15,
+     5
+    ],
+    "O pore exact counterfactual|corr_defect_bg": [
+     -3.655686799571474e-10,
+     1.2808659053866666e-09,
+     5
+    ],
+    "O pore unmatched|mask_mass_abs": [
+     0.262372222468257,
+     0.03580202430639899,
+     5
+    ],
+    "O pore unmatched|bg_mass_abs": [
+     0.31406512558460237,
+     0.06429445248816473,
+     5
+    ],
+    "O pore unmatched|pointing_game": [
+     0.9066666666666666,
+     0.034628354456118976,
+     5
+    ],
+    "O pore unmatched|mask_auroc": [
+     0.903041863829603,
+     0.020299753476746365,
+     5
+    ],
+    "O pore unmatched|mask_mass_pos": [
+     0.35715625911951066,
+     0.04091990223637097,
+     5
+    ],
+    "O pore matched|mask_mass_abs": [
+     0.39811452160278954,
+     0.0211813827871646,
+     5
+    ],
+    "O pore matched|bg_mass_abs": [
+     0.13212617355088394,
+     0.029303545909354262,
+     5
+    ],
+    "O pore matched|pointing_game": [
+     0.9466666666666669,
+     0.06276922294494805,
+     5
+    ],
+    "O pore matched|mask_auroc": [
+     0.947320770304793,
+     0.00804737644284439,
+     5
+    ],
+    "O pore matched|mask_mass_pos": [
+     0.5106319206953047,
+     0.02382316499265799,
+     5
+    ],
+    "O pore exact counterfactual|mask_mass_abs": [
+     0.8992288152376811,
+     0.010250357461327433,
+     5
+    ],
+    "O pore exact counterfactual|bg_mass_abs": [
+     1.4248460859326665e-09,
+     3.91034921753832e-09,
+     5
+    ],
+    "O pore exact counterfactual|pointing_game": [
+     0.9733333333333334,
+     0.05396439282362353,
+     5
+    ],
+    "O pore exact counterfactual|mask_auroc": [
+     0.9973934770397003,
+     0.00014566753635618891,
+     5
+    ],
+    "O pore exact counterfactual|mask_mass_pos": [
+     0.9191335940361022,
+     0.013733470425730114,
+     5
+    ],
+    "Gradient x Input|mask_mass_abs": [
+     0.20688632925351458,
+     0.009674684255820125,
+     5
+    ],
+    "Gradient x Input|bg_mass_abs": [
+     0.13347420666366816,
+     0.01661654417752857,
+     5
+    ],
+    "Gradient x Input|pointing_game": [
+     0.5599999999999999,
+     0.11484925883837808,
+     5
+    ],
+    "Gradient x Input|mask_auroc": [
+     0.9392709029247411,
+     0.0063432076357090375,
+     5
+    ],
+    "Gradient x Input|mask_mass_pos": [
+     0.21300740259389084,
+     0.0141146912303157,
+     5
+    ],
+    "IG black|mask_mass_abs": [
+     0.2387406692902247,
+     0.020868072054456697,
+     5
+    ],
+    "IG black|bg_mass_abs": [
+     0.14640137143433093,
+     0.02620033569796079,
+     5
+    ],
+    "IG black|pointing_game": [
+     0.7333333333333333,
+     0.1919119703155599,
+     5
+    ],
+    "IG black|mask_auroc": [
+     0.9485350744606341,
+     0.009065781581681283,
+     5
+    ],
+    "IG black|mask_mass_pos": [
+     0.2493964383006096,
+     0.020980227447687506,
+     5
+    ],
+    "Expected Gradients|mask_mass_abs": [
+     0.25584186273316545,
+     0.03661934362147768,
+     5
+    ],
+    "Expected Gradients|bg_mass_abs": [
+     0.31581195364395775,
+     0.06826912444840007,
+     5
+    ],
+    "Expected Gradients|pointing_game": [
+     0.9066666666666666,
+     0.04533915871055045,
+     5
+    ],
+    "Expected Gradients|mask_auroc": [
+     0.8949984091311256,
+     0.023317023016778456,
+     5
+    ],
+    "Expected Gradients|mask_mass_pos": [
+     0.3547288017223279,
+     0.04599615376871713,
+     5
+    ]
+   },
+   "n": [
+    60.0,
+    0.0,
+    5
+   ]
+  },
+  "biased model / balanced test": {
+   "crack": {
+    "ess": [
+     139.32940631214316,
+     15.690731004195042,
+     5
+    ],
+    "fx": [
+     15.572103380759554,
+     3.1683208525066453,
+     5
+    ],
+    "N hist. latent|completeness": [
+     0.00017039944363204997,
+     2.7895741898428216e-05,
+     5
+    ],
+    "N hist. latent|eq20_rel": [
+     0.00044883349217343497,
+     0.00010255248934935355,
+     5
+    ],
+    "N hist. latent|defect_region_mean": [
+     17.78996966789166,
+     3.5442742711003,
+     5
+    ],
+    "N hist. latent|defect_region_sd": [
+     3.6222542870044707,
+     0.48234522415783027,
+     5
+    ],
+    "N hist. latent|bg_region_sd": [
+     2.537109050353368,
+     0.33899785791426007,
+     5
+    ],
+    "N hist. latent|corr_defect_bg": [
+     -0.14807615608209743,
+     0.0372147581232535,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|completeness": [
+     0.0008040498502426392,
+     0.00033791057058719215,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|eq20_rel": [
+     0.0009951972333359057,
+     0.0005449591755039853,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|defect_region_mean": [
+     8.126221879522005,
+     2.7025958546400495,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|defect_region_sd": [
+     1.98185040473938,
+     0.4484562063979607,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|bg_region_sd": [
+     1.797884244521459,
+     0.1785254923325609,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|corr_defect_bg": [
+     -0.07827025333516455,
+     0.06529451181911665,
+     5
+    ],
+    "C sensor noise|completeness": [
+     0.00018372359434579264,
+     5.877141567752112e-05,
+     5
+    ],
+    "C sensor noise|eq20_rel": [
+     0.00018097330616607602,
+     1.8913434091335614e-05,
+     5
+    ],
+    "C sensor noise|defect_region_mean": [
+     -1.6031980823601284,
+     0.3219708505778591,
+     5
+    ],
+    "C sensor noise|defect_region_sd": [
+     1.8346269122759502,
+     0.3212108654849707,
+     5
+    ],
+    "C sensor noise|bg_region_sd": [
+     0.8298045411705971,
+     0.18778008907139876,
+     5
+    ],
+    "C sensor noise|corr_defect_bg": [
+     -0.078500184318594,
+     0.037090951719736906,
+     5
+    ],
+    "C illumination|completeness": [
+     4.328464355391286e-06,
+     9.78654420521514e-07,
+     5
+    ],
+    "C illumination|eq20_rel": [
+     4.993374448692596e-06,
+     2.3272113837265893e-06,
+     5
+    ],
+    "C illumination|defect_region_mean": [
+     0.0039234070479869845,
+     0.026995227723959136,
+     5
+    ],
+    "C illumination|defect_region_sd": [
+     1.332109002880752,
+     0.3733854101182798,
+     5
+    ],
+    "C illumination|bg_region_sd": [
+     0.3912891877535731,
+     0.09729687454954883,
+     5
+    ],
+    "C illumination|corr_defect_bg": [
+     0.06442014939462146,
+     0.18056781862625318,
+     5
+    ],
+    "C translation|completeness": [
+     0.00019425421379006973,
+     2.4079101029290898e-05,
+     5
+    ],
+    "C translation|eq20_rel": [
+     0.00024119444152499153,
+     3.9150968666172864e-05,
+     5
+    ],
+    "C translation|defect_region_mean": [
+     -1.253836944627886,
+     0.3874016053045116,
+     5
+    ],
+    "C translation|defect_region_sd": [
+     2.272628866930803,
+     0.44311045352148076,
+     5
+    ],
+    "C translation|bg_region_sd": [
+     0.6655321349700293,
+     0.1656700552624258,
+     5
+    ],
+    "C translation|corr_defect_bg": [
+     -0.03292164834812866,
+     0.04716406795268109,
+     5
+    ],
+    "C defect adjust|completeness": [
+     4.366423776749192e-05,
+     1.907941752744864e-06,
+     5
+    ],
+    "C defect adjust|eq20_rel": [
+     7.355876554600608e-05,
+     4.639236315420964e-06,
+     5
+    ],
+    "C defect adjust|defect_region_mean": [
+     -0.04455091970662277,
+     0.03983060831856938,
+     5
+    ],
+    "C defect adjust|defect_region_sd": [
+     4.835812182277441,
+     1.0136812265733626,
+     5
+    ],
+    "C defect adjust|bg_region_sd": [
+     7.638288956370726e-07,
+     1.2463709998212077e-06,
+     5
+    ],
+    "C defect adjust|corr_defect_bg": [
+     -0.0013819757872261106,
+     0.012803244062098883,
+     5
+    ],
+    "O accept. unmatched|completeness": [
+     0.0001696133524334679,
+     2.9220366305368113e-05,
+     5
+    ],
+    "O accept. unmatched|eq20_rel": [
+     0.0004471608384172517,
+     0.00010504443982448008,
+     5
+    ],
+    "O accept. unmatched|defect_region_mean": [
+     17.811712082463007,
+     3.615404182114802,
+     5
+    ],
+    "O accept. unmatched|defect_region_sd": [
+     3.5994119836886727,
+     0.5132458747158288,
+     5
+    ],
+    "O accept. unmatched|bg_region_sd": [
+     2.5570829606056216,
+     0.35019413751775397,
+     5
+    ],
+    "O accept. unmatched|corr_defect_bg": [
+     -0.14722271282351965,
+     0.04500962140571062,
+     5
+    ],
+    "O accept. matched|completeness": [
+     0.00017795302654121766,
+     3.0364697167585177e-05,
+     5
+    ],
+    "O accept. matched|eq20_rel": [
+     0.00044116733986176846,
+     6.964361453466079e-05,
+     5
+    ],
+    "O accept. matched|defect_region_mean": [
+     17.873366816441216,
+     3.6917726590064914,
+     5
+    ],
+    "O accept. matched|defect_region_sd": [
+     2.568322724699974,
+     0.4078397774133016,
+     5
+    ],
+    "O accept. matched|bg_region_sd": [
+     0.8460728181898594,
+     0.1798757991422889,
+     5
+    ],
+    "O accept. matched|corr_defect_bg": [
+     -0.13110413566028,
+     0.01787900599073961,
+     5
+    ],
+    "O exact counterfactual|completeness": [
+     0.00011225640403154104,
+     1.2990763273594445e-05,
+     5
+    ],
+    "O exact counterfactual|eq20_rel": [
+     NaN,
+     NaN,
+     0
+    ],
+    "O exact counterfactual|defect_region_mean": [
+     17.38292325526476,
+     3.4077292223701767,
+     5
+    ],
+    "O exact counterfactual|defect_region_sd": [
+     1.8496265719214475e-06,
+     4.491931998717075e-07,
+     5
+    ],
+    "O exact counterfactual|bg_region_sd": [
+     4.758105312119401e-16,
+     1.1755820831817731e-15,
+     5
+    ],
+    "O exact counterfactual|corr_defect_bg": [
+     3.1147506171502754e-11,
+     1.5714495189787285e-10,
+     5
+    ],
+    "N hist. latent|mask_mass_abs": [
+     0.2864135937765241,
+     0.02264724994880282,
+     5
+    ],
+    "N hist. latent|bg_mass_abs": [
+     0.29659394289056457,
+     0.03490103784998835,
+     5
+    ],
+    "N hist. latent|pointing_game": [
+     0.9233333333333332,
+     0.023595246283037895,
+     5
+    ],
+    "N hist. latent|mask_auroc": [
+     0.901392063853341,
+     0.010860952946139991,
+     5
+    ],
+    "N hist. latent|mask_mass_pos": [
+     0.39000867381691934,
+     0.02526078886515651,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|mask_mass_abs": [
+     0.19859414217993615,
+     0.031150711767112232,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|bg_mass_abs": [
+     0.3884961634874344,
+     0.07369940300314502,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|pointing_game": [
+     0.9200000000000002,
+     0.02266957935527521,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|mask_auroc": [
+     0.8847177979973573,
+     0.02092679914612417,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|mask_mass_pos": [
+     0.25733986028159656,
+     0.04863929820383787,
+     5
+    ],
+    "C sensor noise|mask_mass_abs": [
+     0.14733843228469293,
+     0.015526479071934534,
+     5
+    ],
+    "C sensor noise|bg_mass_abs": [
+     0.28725163151820504,
+     0.061609030722089106,
+     5
+    ],
+    "C sensor noise|pointing_game": [
+     0.6733333333333332,
+     0.16268483687631657,
+     5
+    ],
+    "C sensor noise|mask_auroc": [
+     0.9513239919326588,
+     0.005042920029625172,
+     5
+    ],
+    "C sensor noise|mask_mass_pos": [
+     0.044517997518414634,
+     0.022658769895249006,
+     5
+    ],
+    "C illumination|mask_mass_abs": [
+     0.18696282849957546,
+     0.011846929870569307,
+     5
+    ],
+    "C illumination|bg_mass_abs": [
+     0.14501193712155022,
+     0.03317575464610746,
+     5
+    ],
+    "C illumination|pointing_game": [
+     0.29333333333333333,
+     0.11105780420791193,
+     5
+    ],
+    "C illumination|mask_auroc": [
+     0.939091570910999,
+     0.004867306909586498,
+     5
+    ],
+    "C illumination|mask_mass_pos": [
+     0.1690916186446945,
+     0.01153015802730666,
+     5
+    ],
+    "C translation|mask_mass_abs": [
+     0.5067714220285415,
+     0.023678518049544933,
+     5
+    ],
+    "C translation|bg_mass_abs": [
+     0.18303983432551224,
+     0.0142768865235943,
+     5
+    ],
+    "C translation|pointing_game": [
+     0.99,
+     0.011334789677637652,
+     5
+    ],
+    "C translation|mask_auroc": [
+     0.994000175373581,
+     0.0015667409784308527,
+     5
+    ],
+    "C translation|mask_mass_pos": [
+     0.5067441211144129,
+     0.028073167307960608,
+     5
+    ],
+    "C defect adjust|mask_mass_abs": [
+     0.9081327001253763,
+     0.004402802383108837,
+     5
+    ],
+    "C defect adjust|bg_mass_abs": [
+     1.2327239307770992e-07,
+     2.602892445930381e-07,
+     5
+    ],
+    "C defect adjust|pointing_game": [
+     1.0,
+     0.0,
+     5
+    ],
+    "C defect adjust|mask_auroc": [
+     0.9987968472340946,
+     6.35349458293607e-05,
+     5
+    ],
+    "C defect adjust|mask_mass_pos": [
+     0.8338922560214996,
+     0.008181717006938956,
+     5
+    ],
+    "O accept. unmatched|mask_mass_abs": [
+     0.28834113615875445,
+     0.021736161677752178,
+     5
+    ],
+    "O accept. unmatched|bg_mass_abs": [
+     0.29637725847462815,
+     0.03234538344205273,
+     5
+    ],
+    "O accept. unmatched|pointing_game": [
+     0.9366666666666668,
+     0.02266957935527525,
+     5
+    ],
+    "O accept. unmatched|mask_auroc": [
+     0.9034059899686803,
+     0.008060657547421166,
+     5
+    ],
+    "O accept. unmatched|mask_mass_pos": [
+     0.39238801268239815,
+     0.025067758485927568,
+     5
+    ],
+    "O accept. matched|mask_mass_abs": [
+     0.4433707562337319,
+     0.019275050001440946,
+     5
+    ],
+    "O accept. matched|bg_mass_abs": [
+     0.1259974522764484,
+     0.01740898797165376,
+     5
+    ],
+    "O accept. matched|pointing_game": [
+     0.97,
+     0.02698219641181179,
+     5
+    ],
+    "O accept. matched|mask_auroc": [
+     0.9479904013869802,
+     0.004105871854243462,
+     5
+    ],
+    "O accept. matched|mask_mass_pos": [
+     0.5657410493741433,
+     0.020839900422439932,
+     5
+    ],
+    "O exact counterfactual|mask_mass_abs": [
+     0.987152529358864,
+     0.000696276749329707,
+     5
+    ],
+    "O exact counterfactual|bg_mass_abs": [
+     8.76173311773846e-10,
+     2.370849297629869e-09,
+     5
+    ],
+    "O exact counterfactual|pointing_game": [
+     1.0,
+     0.0,
+     5
+    ],
+    "O exact counterfactual|mask_auroc": [
+     0.9993816489650271,
+     4.567389083764105e-05,
+     5
+    ],
+    "O exact counterfactual|mask_mass_pos": [
+     0.9986469439665477,
+     0.0004092585708988045,
+     5
+    ],
+    "Saliency abs(g)|mask_mass_abs": [
+     0.18931809878597658,
+     0.012643670037565573,
+     5
+    ],
+    "Saliency abs(g)|bg_mass_abs": [
+     0.23929332415262858,
+     0.04373355925209815,
+     5
+    ],
+    "Saliency abs(g)|pointing_game": [
+     0.6733333333333332,
+     0.16594276611162076,
+     5
+    ],
+    "Saliency abs(g)|mask_auroc": [
+     0.9330033533033376,
+     0.006358857227553165,
+     5
+    ],
+    "Gradient x Input|mask_mass_abs": [
+     0.18952296141535047,
+     0.012397210898661585,
+     5
+    ],
+    "Gradient x Input|bg_mass_abs": [
+     0.14616016156971454,
+     0.03358735362477787,
+     5
+    ],
+    "Gradient x Input|pointing_game": [
+     0.3166666666666667,
+     0.14633150551418075,
+     5
+    ],
+    "Gradient x Input|mask_auroc": [
+     0.9356720453678289,
+     0.005400144438246261,
+     5
+    ],
+    "Gradient x Input|mask_mass_pos": [
+     0.1872074108074109,
+     0.010834831733815225,
+     5
+    ],
+    "SmoothGrad abs(E g)|mask_mass_abs": [
+     0.1561886691922943,
+     0.01833124374119066,
+     5
+    ],
+    "SmoothGrad abs(E g)|bg_mass_abs": [
+     0.33373461400469145,
+     0.045775596088325744,
+     5
+    ],
+    "SmoothGrad abs(E g)|pointing_game": [
+     0.7766666666666667,
+     0.11391322645182302,
+     5
+    ],
+    "SmoothGrad abs(E g)|mask_auroc": [
+     0.9049532986798438,
+     0.013474219557093733,
+     5
+    ],
+    "IG black|mask_mass_abs": [
+     0.22950294628739357,
+     0.013067573315613173,
+     5
+    ],
+    "IG black|bg_mass_abs": [
+     0.1523972641800841,
+     0.019815252996473395,
+     5
+    ],
+    "IG black|pointing_game": [
+     0.5799999999999998,
+     0.16837663788663149,
+     5
+    ],
+    "IG black|mask_auroc": [
+     0.9484471990222257,
+     0.0025601735278664617,
+     5
+    ],
+    "IG black|mask_mass_pos": [
+     0.22702584054321048,
+     0.011910308377495916,
+     5
+    ],
+    "IG mean image|mask_mass_abs": [
+     0.2820497654750943,
+     0.025941003918451687,
+     5
+    ],
+    "IG mean image|bg_mass_abs": [
+     0.2922114262357354,
+     0.04035053728528593,
+     5
+    ],
+    "IG mean image|pointing_game": [
+     0.9033333333333333,
+     0.044864390038965085,
+     5
+    ],
+    "IG mean image|mask_auroc": [
+     0.889814790313471,
+     0.01174180797032535,
+     5
+    ],
+    "IG mean image|mask_mass_pos": [
+     0.3877502722727756,
+     0.0328111020461997,
+     5
+    ],
+    "Expected Gradients|mask_mass_abs": [
+     0.257735048228254,
+     0.023182345061989382,
+     5
+    ],
+    "Expected Gradients|bg_mass_abs": [
+     0.3048750127851963,
+     0.03947271786862406,
+     5
+    ],
+    "Expected Gradients|pointing_game": [
+     0.8866666666666667,
+     0.034004369032912846,
+     5
+    ],
+    "Expected Gradients|mask_auroc": [
+     0.8966065282565939,
+     0.01107029256362676,
+     5
+    ],
+    "Expected Gradients|mask_mass_pos": [
+     0.3623019501194358,
+     0.026835839735781956,
+     5
+    ],
+    "rank|N hist. latent~C sensor noise": [
+     0.5436921906758826,
+     0.043788660549747255,
+     5
+    ],
+    "rank|N hist. latent~O accept. matched": [
+     0.5308347212845753,
+     0.02662967113022558,
+     5
+    ],
+    "rank|N hist. latent~O accept. unmatched": [
+     0.8546155267179675,
+     0.01582563401093842,
+     5
+    ],
+    "rank|N hist. latent~Expected Gradients": [
+     0.8085369785209678,
+     0.011282992464888623,
+     5
+    ],
+    "rank|C sensor noise~O accept. matched": [
+     0.6628211088162986,
+     0.061994638621207444,
+     5
+    ],
+    "rank|C sensor noise~O accept. unmatched": [
+     0.5413243564821937,
+     0.04466404808169138,
+     5
+    ],
+    "rank|C sensor noise~Expected Gradients": [
+     0.5581978890722332,
+     0.03973316081662221,
+     5
+    ],
+    "rank|O accept. matched~O accept. unmatched": [
+     0.5306818980466839,
+     0.026205235919700774,
+     5
+    ],
+    "rank|O accept. matched~Expected Gradients": [
+     0.5325442971660002,
+     0.023610716139949747,
+     5
+    ],
+    "rank|O accept. unmatched~Expected Gradients": [
+     0.8074795966085864,
+     0.017555092038484318,
+     5
+    ],
+    "C defect adjust|faith_abs|defect removal": [
+     0.8683412058905253,
+     0.05378190406832554,
+     5
+    ],
+    "C defect adjust|faith_abs|background change": [
+     0.06953882893558598,
+     0.18049142282085479,
+     5
+    ],
+    "C defect adjust|faith_abs|illumination change": [
+     0.6085912753542653,
+     0.10120256084198238,
+     5
+    ],
+    "C defect adjust|faith_abs|texture change": [
+     0.3705918310641846,
+     0.25688630121944495,
+     5
+    ],
+    "C defect adjust|faith_spearman_abs": [
+     0.4792657853111403,
+     0.10894934949008121,
+     5
+    ],
+    "C defect adjust|faith_sgn|defect removal": [
+     0.31397946326014825,
+     0.1741042835238259,
+     5
+    ],
+    "C defect adjust|faith_sgn|background change": [
+     0.025264356016164325,
+     0.20229143185673723,
+     5
+    ],
+    "C defect adjust|faith_sgn|illumination change": [
+     0.08397569680242935,
+     0.15838393619964242,
+     5
+    ],
+    "C defect adjust|faith_sgn|texture change": [
+     0.10087079260925183,
+     0.1966439324842698,
+     5
+    ],
+    "C defect adjust|faith_pearson_sgn": [
+     0.13102257717199844,
+     0.046706989978179576,
+     5
+    ],
+    "C defect adjust|bg_edit_pearson_sgn": [
+     0.025264356016164325,
+     0.20229143185673723,
+     5
+    ],
+    "C illumination|faith_abs|defect removal": [
+     0.1745262572936927,
+     0.20377642460053644,
+     5
+    ],
+    "C illumination|faith_abs|background change": [
+     0.18025006946373995,
+     0.0687002223406427,
+     5
+    ],
+    "C illumination|faith_abs|illumination change": [
+     0.3738371769936094,
+     0.1986201860310798,
+     5
+    ],
+    "C illumination|faith_abs|texture change": [
+     0.3026062795220895,
+     0.18879310780707015,
+     5
+    ],
+    "C illumination|faith_spearman_abs": [
+     0.25780494581828284,
+     0.0572816893734064,
+     5
+    ],
+    "C illumination|faith_sgn|defect removal": [
+     0.02612602674131941,
+     0.10702116444366874,
+     5
+    ],
+    "C illumination|faith_sgn|background change": [
+     0.04450653826364116,
+     0.14855213011925553,
+     5
+    ],
+    "C illumination|faith_sgn|illumination change": [
+     0.13516009864086329,
+     0.2146724225002519,
+     5
+    ],
+    "C illumination|faith_sgn|texture change": [
+     0.047806824627674424,
+     0.1216542859418474,
+     5
+    ],
+    "C illumination|faith_pearson_sgn": [
+     0.06339987206837458,
+     0.05109756503771036,
+     5
+    ],
+    "C illumination|bg_edit_pearson_sgn": [
+     0.04450653826364116,
+     0.14855213011925553,
+     5
+    ],
+    "C sensor noise|faith_abs|defect removal": [
+     0.2298082800777994,
+     0.22856698460141445,
+     5
+    ],
+    "C sensor noise|faith_abs|background change": [
+     0.2172714642956377,
+     0.09876911715682724,
+     5
+    ],
+    "C sensor noise|faith_abs|illumination change": [
+     0.38937482634065035,
+     0.09777125430781766,
+     5
+    ],
+    "C sensor noise|faith_abs|texture change": [
+     0.26241733814948603,
+     0.2398725467859409,
+     5
+    ],
+    "C sensor noise|faith_spearman_abs": [
+     0.2747179772158934,
+     0.09058820609706984,
+     5
+    ],
+    "C sensor noise|faith_sgn|defect removal": [
+     0.611179391818218,
+     0.053233283618104026,
+     5
+    ],
+    "C sensor noise|faith_sgn|background change": [
+     0.6879854449204332,
+     0.10859559267215704,
+     5
+    ],
+    "C sensor noise|faith_sgn|illumination change": [
+     0.07731533855064932,
+     0.09223819298485723,
+     5
+    ],
+    "C sensor noise|faith_sgn|texture change": [
+     0.11198994054195584,
+     0.09236849152848745,
+     5
+    ],
+    "C sensor noise|faith_pearson_sgn": [
+     0.372117528957814,
+     0.05628210775474643,
+     5
+    ],
+    "C sensor noise|bg_edit_pearson_sgn": [
+     0.6879854449204332,
+     0.10859559267215704,
+     5
+    ],
+    "C translation|faith_abs|defect removal": [
+     0.9059849958321757,
+     0.0424676468992152,
+     5
+    ],
+    "C translation|faith_abs|background change": [
+     0.10991942206168384,
+     0.16580290371813908,
+     5
+    ],
+    "C translation|faith_abs|illumination change": [
+     0.6417338149485969,
+     0.08888468350071474,
+     5
+    ],
+    "C translation|faith_abs|texture change": [
+     0.41431508752431245,
+     0.25485600480563136,
+     5
+    ],
+    "C translation|faith_spearman_abs": [
+     0.5179883300916922,
+     0.1053354984266434,
+     5
+    ],
+    "C translation|faith_sgn|defect removal": [
+     -0.1523434456642227,
+     0.22168628714989194,
+     5
+    ],
+    "C translation|faith_sgn|background change": [
+     -0.16811765810650997,
+     0.12027518583753152,
+     5
+    ],
+    "C translation|faith_sgn|illumination change": [
+     0.06870448982511468,
+     0.1017118447551824,
+     5
+    ],
+    "C translation|faith_sgn|texture change": [
+     0.22872374344869967,
+     0.1454797102065764,
+     5
+    ],
+    "C translation|faith_pearson_sgn": [
+     -0.005758217624229572,
+     0.07163042743211938,
+     5
+    ],
+    "C translation|bg_edit_pearson_sgn": [
+     -0.16811765810650997,
+     0.12027518583753152,
+     5
+    ],
+    "Expected Gradients|faith_abs|defect removal": [
+     0.6263073075854405,
+     0.14607218118348209,
+     5
+    ],
+    "Expected Gradients|faith_abs|background change": [
+     0.2996387885523757,
+     0.1561840912524864,
+     5
+    ],
+    "Expected Gradients|faith_abs|illumination change": [
+     0.7187885523756601,
+     0.046402633634984626,
+     5
+    ],
+    "Expected Gradients|faith_abs|texture change": [
+     0.34153931647679914,
+     0.1437588201940669,
+     5
+    ],
+    "Expected Gradients|faith_spearman_abs": [
+     0.49656849124756874,
+     0.0864292522864434,
+     5
+    ],
+    "Expected Gradients|faith_sgn|defect removal": [
+     0.8453399033506981,
+     0.08384654535666183,
+     5
+    ],
+    "Expected Gradients|faith_sgn|background change": [
+     0.8616076714556273,
+     0.031987736745276656,
+     5
+    ],
+    "Expected Gradients|faith_sgn|illumination change": [
+     0.21859499715110248,
+     0.17274147259487294,
+     5
+    ],
+    "Expected Gradients|faith_sgn|texture change": [
+     0.26218657998696376,
+     0.1755536498003638,
+     5
+    ],
+    "Expected Gradients|faith_pearson_sgn": [
+     0.5469322879860978,
+     0.07032399777263894,
+     5
+    ],
+    "Expected Gradients|bg_edit_pearson_sgn": [
+     0.8616076714556273,
+     0.031987736745276656,
+     5
+    ],
+    "Gradient x Input|faith_abs|defect removal": [
+     0.22771881078077247,
+     0.20223760764127716,
+     5
+    ],
+    "Gradient x Input|faith_abs|background change": [
+     0.20351208669074747,
+     0.07950380920102787,
+     5
+    ],
+    "Gradient x Input|faith_abs|illumination change": [
+     0.36075576549041405,
+     0.2538571036101597,
+     5
+    ],
+    "Gradient x Input|faith_abs|texture change": [
+     0.29004723534315097,
+     0.17578188934018257,
+     5
+    ],
+    "Gradient x Input|faith_spearman_abs": [
+     0.27050847457627125,
+     0.0664392157864739,
+     5
+    ],
+    "Gradient x Input|faith_sgn|defect removal": [
+     0.40727530667677525,
+     0.13882785059214264,
+     5
+    ],
+    "Gradient x Input|faith_sgn|background change": [
+     -0.04156787443753608,
+     0.42614366846021684,
+     5
+    ],
+    "Gradient x Input|faith_sgn|illumination change": [
+     -0.047075416987526444,
+     0.14160049049298123,
+     5
+    ],
+    "Gradient x Input|faith_sgn|texture change": [
+     0.06477976610645557,
+     0.09035953727029881,
+     5
+    ],
+    "Gradient x Input|faith_pearson_sgn": [
+     0.09585294533954208,
+     0.14547820593124694,
+     5
+    ],
+    "Gradient x Input|bg_edit_pearson_sgn": [
+     -0.04156787443753608,
+     0.42614366846021684,
+     5
+    ],
+    "IG black|faith_abs|defect removal": [
+     0.6157265907196445,
+     0.08316446817841992,
+     5
+    ],
+    "IG black|faith_abs|background change": [
+     0.20745762711864407,
+     0.09678765097251026,
+     5
+    ],
+    "IG black|faith_abs|illumination change": [
+     0.42356210058349547,
+     0.21547334363540757,
+     5
+    ],
+    "IG black|faith_abs|texture change": [
+     0.32034454015004177,
+     0.18401114231601037,
+     5
+    ],
+    "IG black|faith_spearman_abs": [
+     0.3917727146429565,
+     0.05819106326326128,
+     5
+    ],
+    "IG black|faith_sgn|defect removal": [
+     0.4056790911506784,
+     0.173037343728047,
+     5
+    ],
+    "IG black|faith_sgn|background change": [
+     0.4986519734082293,
+     0.17047080421724733,
+     5
+    ],
+    "IG black|faith_sgn|illumination change": [
+     0.2035359817472334,
+     0.14970969201170642,
+     5
+    ],
+    "IG black|faith_sgn|texture change": [
+     0.1589667155573733,
+     0.11185892031736777,
+     5
+    ],
+    "IG black|faith_pearson_sgn": [
+     0.3167084404658786,
+     0.0809392263023014,
+     5
+    ],
+    "IG black|bg_edit_pearson_sgn": [
+     0.4986519734082293,
+     0.17047080421724733,
+     5
+    ],
+    "IG mean image|faith_abs|defect removal": [
+     0.6298193942761879,
+     0.15389967647752711,
+     5
+    ],
+    "IG mean image|faith_abs|background change": [
+     0.3023839955543207,
+     0.175247337692627,
+     5
+    ],
+    "IG mean image|faith_abs|illumination change": [
+     0.7326590719644347,
+     0.048794292833022564,
+     5
+    ],
+    "IG mean image|faith_abs|texture change": [
+     0.3321367046401779,
+     0.1443020656535501,
+     5
+    ],
+    "IG mean image|faith_spearman_abs": [
+     0.4992497916087803,
+     0.10022963254909238,
+     5
+    ],
+    "IG mean image|faith_sgn|defect removal": [
+     0.82924225057071,
+     0.1099014001964362,
+     5
+    ],
+    "IG mean image|faith_sgn|background change": [
+     0.8242047211288883,
+     0.02714004473328555,
+     5
+    ],
+    "IG mean image|faith_sgn|illumination change": [
+     0.21863727324786017,
+     0.1673511507708562,
+     5
+    ],
+    "IG mean image|faith_sgn|texture change": [
+     0.2643892128611392,
+     0.18680562139631363,
+     5
+    ],
+    "IG mean image|faith_pearson_sgn": [
+     0.5341183644521494,
+     0.06301555601036644,
+     5
+    ],
+    "IG mean image|bg_edit_pearson_sgn": [
+     0.8242047211288883,
+     0.02714004473328555,
+     5
+    ],
+    "N hist. latent|faith_abs|defect removal": [
+     0.6024117810502918,
+     0.17333875714077335,
+     5
+    ],
+    "N hist. latent|faith_abs|background change": [
+     0.23433175882189503,
+     0.24070339294076737,
+     5
+    ],
+    "N hist. latent|faith_abs|illumination change": [
+     0.7822950819672132,
+     0.03550873937521879,
+     5
+    ],
+    "N hist. latent|faith_abs|texture change": [
+     0.34236176715754385,
+     0.16982847087028963,
+     5
+    ],
+    "N hist. latent|faith_spearman_abs": [
+     0.49035009724923595,
+     0.12625469761650948,
+     5
+    ],
+    "N hist. latent|faith_sgn|defect removal": [
+     0.8333985907768462,
+     0.10625394160290018,
+     5
+    ],
+    "N hist. latent|faith_sgn|background change": [
+     0.8686247045212824,
+     0.03157439720537426,
+     5
+    ],
+    "N hist. latent|faith_sgn|illumination change": [
+     0.2274662072287453,
+     0.17225593018825583,
+     5
+    ],
+    "N hist. latent|faith_sgn|texture change": [
+     0.2702525031649164,
+     0.19417493206946135,
+     5
+    ],
+    "N hist. latent|faith_pearson_sgn": [
+     0.5499355014229476,
+     0.06973578483709443,
+     5
+    ],
+    "N hist. latent|bg_edit_pearson_sgn": [
+     0.8686247045212824,
+     0.03157439720537426,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_abs|defect removal": [
+     0.5961656015559879,
+     0.16487055485412128,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_abs|background change": [
+     0.2652959155320923,
+     0.18210499365717042,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_abs|illumination change": [
+     0.7299916643512088,
+     0.06014477972142196,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_abs|texture change": [
+     0.34259516532370116,
+     0.1669215011561136,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_spearman_abs": [
+     0.4835120866907475,
+     0.096864196289317,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_sgn|defect removal": [
+     0.8527618612409358,
+     0.07593156523902386,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_sgn|background change": [
+     0.5167865135689677,
+     0.24992498237433472,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_sgn|illumination change": [
+     0.23874853919203018,
+     0.15958937321565428,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_sgn|texture change": [
+     0.26957086642689465,
+     0.1711804873762856,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_pearson_sgn": [
+     0.46946694510720705,
+     0.10068437520777064,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|bg_edit_pearson_sgn": [
+     0.5167865135689677,
+     0.24992498237433472,
+     5
+    ],
+    "O accept. matched|faith_abs|defect removal": [
+     0.7947429841622675,
+     0.10412896300984348,
+     5
+    ],
+    "O accept. matched|faith_abs|background change": [
+     0.2500027785495972,
+     0.11840875234947419,
+     5
+    ],
+    "O accept. matched|faith_abs|illumination change": [
+     0.7299027507641013,
+     0.043415370140646815,
+     5
+    ],
+    "O accept. matched|faith_abs|texture change": [
+     0.41398166157265914,
+     0.20899567824053897,
+     5
+    ],
+    "O accept. matched|faith_spearman_abs": [
+     0.5471575437621563,
+     0.08286810191983202,
+     5
+    ],
+    "O accept. matched|faith_sgn|defect removal": [
+     0.9535770418254191,
+     0.030138262454789046,
+     5
+    ],
+    "O accept. matched|faith_sgn|background change": [
+     0.37595870085188404,
+     0.21053505822744817,
+     5
+    ],
+    "O accept. matched|faith_sgn|illumination change": [
+     0.25341777382326647,
+     0.1780625109428216,
+     5
+    ],
+    "O accept. matched|faith_sgn|texture change": [
+     0.2812742474535302,
+     0.1770646712160857,
+     5
+    ],
+    "O accept. matched|faith_pearson_sgn": [
+     0.466056940988525,
+     0.077549306770821,
+     5
+    ],
+    "O accept. matched|bg_edit_pearson_sgn": [
+     0.37595870085188404,
+     0.21053505822744817,
+     5
+    ],
+    "O accept. unmatched|faith_abs|defect removal": [
+     0.6035565434843013,
+     0.1529711440574703,
+     5
+    ],
+    "O accept. unmatched|faith_abs|background change": [
+     0.2303306474020562,
+     0.23941175696724448,
+     5
+    ],
+    "O accept. unmatched|faith_abs|illumination change": [
+     0.7861294804112254,
+     0.03004298728599153,
+     5
+    ],
+    "O accept. unmatched|faith_abs|texture change": [
+     0.3361044734648514,
+     0.14161744894511424,
+     5
+    ],
+    "O accept. unmatched|faith_spearman_abs": [
+     0.4890302861906085,
+     0.11706136894794655,
+     5
+    ],
+    "O accept. unmatched|faith_sgn|defect removal": [
+     0.8383984304046944,
+     0.10030863157101753,
+     5
+    ],
+    "O accept. unmatched|faith_sgn|background change": [
+     0.8659850376019976,
+     0.02949711328266687,
+     5
+    ],
+    "O accept. unmatched|faith_sgn|illumination change": [
+     0.22902979573181947,
+     0.16962832700988784,
+     5
+    ],
+    "O accept. unmatched|faith_sgn|texture change": [
+     0.27031915681249913,
+     0.1820645475290131,
+     5
+    ],
+    "O accept. unmatched|faith_pearson_sgn": [
+     0.5509331051377526,
+     0.0673212709350979,
+     5
+    ],
+    "O accept. unmatched|bg_edit_pearson_sgn": [
+     0.8659850376019976,
+     0.02949711328266687,
+     5
+    ],
+    "O exact counterfactual|faith_abs|defect removal": [
+     0.9208335648791334,
+     0.02347901581570343,
+     5
+    ],
+    "O exact counterfactual|faith_abs|background change": [
+     0.0693028478690223,
+     0.18863234485633118,
+     5
+    ],
+    "O exact counterfactual|faith_abs|illumination change": [
+     0.6359099749930539,
+     0.1075383186301115,
+     5
+    ],
+    "O exact counterfactual|faith_abs|texture change": [
+     0.3713475965545986,
+     0.2386648330467285,
+     5
+    ],
+    "O exact counterfactual|faith_spearman_abs": [
+     0.49934849607395204,
+     0.1210943193483178,
+     5
+    ],
+    "O exact counterfactual|faith_sgn|defect removal": [
+     0.9999053966786422,
+     5.323639452899425e-05,
+     5
+    ],
+    "O exact counterfactual|faith_sgn|background change": [
+     -0.020446430424084387,
+     0.16967691615502165,
+     5
+    ],
+    "O exact counterfactual|faith_sgn|illumination change": [
+     0.2649134687559978,
+     0.1727713842572934,
+     5
+    ],
+    "O exact counterfactual|faith_sgn|texture change": [
+     0.27201276853423934,
+     0.16438897424873247,
+     5
+    ],
+    "O exact counterfactual|faith_pearson_sgn": [
+     0.3790963008861986,
+     0.0952151940875375,
+     5
+    ],
+    "O exact counterfactual|bg_edit_pearson_sgn": [
+     -0.020446430424084387,
+     0.16967691615502165,
+     5
+    ],
+    "Saliency abs(g)|faith_abs|defect removal": [
+     0.27474298416226733,
+     0.22399227212049508,
+     5
+    ],
+    "Saliency abs(g)|faith_abs|background change": [
+     0.2229063628785774,
+     0.09433881752585374,
+     5
+    ],
+    "Saliency abs(g)|faith_abs|illumination change": [
+     0.4891358710752988,
+     0.15460326163463933,
+     5
+    ],
+    "Saliency abs(g)|faith_abs|texture change": [
+     0.34156154487357604,
+     0.2061077541938331,
+     5
+    ],
+    "Saliency abs(g)|faith_spearman_abs": [
+     0.3320866907474299,
+     0.0778597425826086,
+     5
+    ],
+    "SmoothGrad abs(E g)|faith_abs|defect removal": [
+     0.8497249235898863,
+     0.054865928860648706,
+     5
+    ],
+    "SmoothGrad abs(E g)|faith_abs|background change": [
+     0.21857182550708534,
+     0.2444816998832158,
+     5
+    ],
+    "SmoothGrad abs(E g)|faith_abs|illumination change": [
+     0.7143984440122257,
+     0.07693895489231972,
+     5
+    ],
+    "SmoothGrad abs(E g)|faith_abs|texture change": [
+     0.39011947763267585,
+     0.24088840158581556,
+     5
+    ],
+    "SmoothGrad abs(E g)|faith_spearman_abs": [
+     0.5432036676854682,
+     0.12292100017684036,
+     5
+    ],
+    "edit|defect removal|mean_abs_delta": [
+     17.068859231472015,
+     3.3482018398667783,
+     5
+    ],
+    "edit|background change|mean_abs_delta": [
+     4.262340401808421,
+     0.6986095041900539,
+     5
+    ],
+    "edit|illumination change|mean_abs_delta": [
+     2.370620261033376,
+     0.356294969482632,
+     5
+    ],
+    "edit|texture change|mean_abs_delta": [
+     1.931149377822876,
+     0.43073264213059526,
+     5
+    ]
+   },
+   "margin": {
+    "ess": [
+     127.6634148093531,
+     33.01287479424052,
+     5
+    ],
+    "fx": [
+     12.54745089530945,
+     2.839528679533573,
+     5
+    ],
+    "O pore unmatched|completeness": [
+     0.00024369597696932032,
+     7.309734395057845e-05,
+     5
+    ],
+    "O pore unmatched|eq20_rel": [
+     0.00032409377868286056,
+     0.00011143528553369266,
+     5
+    ],
+    "O pore unmatched|defect_region_mean": [
+     17.586810782750447,
+     3.9369503814943525,
+     5
+    ],
+    "O pore unmatched|defect_region_sd": [
+     5.367950242360433,
+     0.79685873049364,
+     5
+    ],
+    "O pore unmatched|bg_region_sd": [
+     4.172978925704956,
+     0.2771554897138831,
+     5
+    ],
+    "O pore unmatched|corr_defect_bg": [
+     -0.03330170592991635,
+     0.08111007106686408,
+     5
+    ],
+    "O pore matched|completeness": [
+     0.00020432411300134846,
+     3.799991748447602e-05,
+     5
+    ],
+    "O pore matched|eq20_rel": [
+     0.00037540800970873537,
+     0.00017996628436581295,
+     5
+    ],
+    "O pore matched|defect_region_mean": [
+     17.459419044256208,
+     4.0578127179509025,
+     5
+    ],
+    "O pore matched|defect_region_sd": [
+     4.483325409889221,
+     0.676171457480812,
+     5
+    ],
+    "O pore matched|bg_region_sd": [
+     1.2959281748533251,
+     0.35029911038793327,
+     5
+    ],
+    "O pore matched|corr_defect_bg": [
+     -0.005147308323842782,
+     0.08234336871654599,
+     5
+    ],
+    "O pore exact counterfactual|completeness": [
+     0.00017693371892316158,
+     0.0001247865335272061,
+     5
+    ],
+    "O pore exact counterfactual|eq20_rel": [
+     NaN,
+     NaN,
+     0
+    ],
+    "O pore exact counterfactual|defect_region_mean": [
+     18.174136060476304,
+     4.72809502876361,
+     5
+    ],
+    "O pore exact counterfactual|defect_region_sd": [
+     1.9290939812914115e-06,
+     4.7068433479122573e-07,
+     5
+    ],
+    "O pore exact counterfactual|bg_region_sd": [
+     3.3702507135070783e-16,
+     8.189559694332273e-16,
+     5
+    ],
+    "O pore exact counterfactual|corr_defect_bg": [
+     -2.2542730090021242e-11,
+     6.399768459871019e-11,
+     5
+    ],
+    "O pore unmatched|mask_mass_abs": [
+     0.2035569756726424,
+     0.029829034707108917,
+     5
+    ],
+    "O pore unmatched|bg_mass_abs": [
+     0.3473388377825419,
+     0.03400210060289249,
+     5
+    ],
+    "O pore unmatched|pointing_game": [
+     0.8733333333333334,
+     0.03462835445611898,
+     5
+    ],
+    "O pore unmatched|mask_auroc": [
+     0.8792948075267033,
+     0.016542367557250956,
+     5
+    ],
+    "O pore unmatched|mask_mass_pos": [
+     0.29174382391075293,
+     0.03800136865413073,
+     5
+    ],
+    "O pore matched|mask_mass_abs": [
+     0.3318575273454189,
+     0.03416470740413583,
+     5
+    ],
+    "O pore matched|bg_mass_abs": [
+     0.1630973536024491,
+     0.018190274763104388,
+     5
+    ],
+    "O pore matched|pointing_game": [
+     0.9,
+     0.029266301102836147,
+     5
+    ],
+    "O pore matched|mask_auroc": [
+     0.9363013609506694,
+     0.006762510684274671,
+     5
+    ],
+    "O pore matched|mask_mass_pos": [
+     0.44991088705758253,
+     0.03886912157792493,
+     5
+    ],
+    "O pore exact counterfactual|mask_mass_abs": [
+     0.9184332823753356,
+     0.012628996585153766,
+     5
+    ],
+    "O pore exact counterfactual|bg_mass_abs": [
+     1.4117229237461024e-09,
+     3.732579791023269e-09,
+     5
+    ],
+    "O pore exact counterfactual|pointing_game": [
+     0.9933333333333334,
+     0.018509634034651983,
+     5
+    ],
+    "O pore exact counterfactual|mask_auroc": [
+     0.9975464828603423,
+     0.00020974424755709355,
+     5
+    ],
+    "O pore exact counterfactual|mask_mass_pos": [
+     0.9318808249632516,
+     0.014675550504954815,
+     5
+    ],
+    "Gradient x Input|mask_mass_abs": [
+     0.14435393559436005,
+     0.014193278102647101,
+     5
+    ],
+    "Gradient x Input|bg_mass_abs": [
+     0.16343424394726752,
+     0.028113236608342394,
+     5
+    ],
+    "Gradient x Input|pointing_game": [
+     0.22666666666666666,
+     0.15319448037911548,
+     5
+    ],
+    "Gradient x Input|mask_auroc": [
+     0.9092907068839283,
+     0.005423471794446149,
+     5
+    ],
+    "Gradient x Input|mask_mass_pos": [
+     0.14903442864616712,
+     0.01659351348056235,
+     5
+    ],
+    "IG black|mask_mass_abs": [
+     0.1710095405826966,
+     0.018402843259827734,
+     5
+    ],
+    "IG black|bg_mass_abs": [
+     0.1831145084897677,
+     0.019091762112281696,
+     5
+    ],
+    "IG black|pointing_game": [
+     0.42666666666666664,
+     0.14749751204052036,
+     5
+    ],
+    "IG black|mask_auroc": [
+     0.924513826920822,
+     0.004031727213110227,
+     5
+    ],
+    "IG black|mask_mass_pos": [
+     0.17985679298639295,
+     0.02087088823890971,
+     5
+    ],
+    "Expected Gradients|mask_mass_abs": [
+     0.19443700804064673,
+     0.03140944899437081,
+     5
+    ],
+    "Expected Gradients|bg_mass_abs": [
+     0.34918712437152866,
+     0.03216766462847069,
+     5
+    ],
+    "Expected Gradients|pointing_game": [
+     0.86,
+     0.05396439282362353,
+     5
+    ],
+    "Expected Gradients|mask_auroc": [
+     0.8682076114197617,
+     0.015201833469292537,
+     5
+    ],
+    "Expected Gradients|mask_mass_pos": [
+     0.27895591244101525,
+     0.039851141226936684,
+     5
+    ]
+   },
+   "n": [
+    60.0,
+    0.0,
+    5
+   ]
+  },
+  "biased model / shifted test": {
+   "crack": {
+    "ess": [
+     145.9181710564309,
+     17.522996882299697,
+     5
+    ],
+    "fx": [
+     14.976051050027213,
+     2.645584579283596,
+     5
+    ],
+    "N hist. latent|completeness": [
+     0.0001642784087501544,
+     1.5432210380223148e-05,
+     5
+    ],
+    "N hist. latent|eq20_rel": [
+     0.0005582375522984269,
+     0.0001330992522082544,
+     5
+    ],
+    "N hist. latent|defect_region_mean": [
+     19.32384599467119,
+     2.265828450999753,
+     5
+    ],
+    "N hist. latent|defect_region_sd": [
+     4.018859828313191,
+     0.7871668067834335,
+     5
+    ],
+    "N hist. latent|bg_region_sd": [
+     2.76841845313708,
+     0.3522464831055855,
+     5
+    ],
+    "N hist. latent|corr_defect_bg": [
+     -0.19005523022885124,
+     0.06545577745497687,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|completeness": [
+     0.0008003491722289862,
+     0.0005872450904771101,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|eq20_rel": [
+     0.0008427061588524035,
+     0.00033025985325863466,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|defect_region_mean": [
+     8.957217017238339,
+     2.2180227456113815,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|defect_region_sd": [
+     1.995162749489149,
+     0.46071216333820997,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|bg_region_sd": [
+     1.767208275993665,
+     0.23212047152228968,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|corr_defect_bg": [
+     -0.07617513058357873,
+     0.07497167521504966,
+     5
+    ],
+    "C sensor noise|completeness": [
+     0.0001478443969244836,
+     2.7435750056767476e-05,
+     5
+    ],
+    "C sensor noise|eq20_rel": [
+     0.00016737910951026912,
+     1.2913075418311624e-05,
+     5
+    ],
+    "C sensor noise|defect_region_mean": [
+     -1.4049118713724116,
+     0.40895904288367374,
+     5
+    ],
+    "C sensor noise|defect_region_sd": [
+     1.8364498202006025,
+     0.39249680036049517,
+     5
+    ],
+    "C sensor noise|bg_region_sd": [
+     0.611392717063427,
+     0.12674292323352937,
+     5
+    ],
+    "C sensor noise|corr_defect_bg": [
+     -0.09776093112120483,
+     0.037995566233406344,
+     5
+    ],
+    "C illumination|completeness": [
+     3.161269560223445e-06,
+     2.848586275243531e-07,
+     5
+    ],
+    "C illumination|eq20_rel": [
+     2.600311339241065e-06,
+     6.270922134713393e-07,
+     5
+    ],
+    "C illumination|defect_region_mean": [
+     0.01888658968886981,
+     0.03106819057460327,
+     5
+    ],
+    "C illumination|defect_region_sd": [
+     1.4333243442202606,
+     0.38723646197195755,
+     5
+    ],
+    "C illumination|bg_region_sd": [
+     0.31423402576707304,
+     0.0893892207310484,
+     5
+    ],
+    "C illumination|corr_defect_bg": [
+     0.04515746040580173,
+     0.09770179966469977,
+     5
+    ],
+    "C translation|completeness": [
+     0.00020764403098534482,
+     1.804006961628082e-05,
+     5
+    ],
+    "C translation|eq20_rel": [
+     0.0002625543847924897,
+     3.0070918387215728e-05,
+     5
+    ],
+    "C translation|defect_region_mean": [
+     -1.186068260210256,
+     0.3497950804696316,
+     5
+    ],
+    "C translation|defect_region_sd": [
+     2.3946048672993974,
+     0.32009942065589425,
+     5
+    ],
+    "C translation|bg_region_sd": [
+     0.7099002686639627,
+     0.1605427164131709,
+     5
+    ],
+    "C translation|corr_defect_bg": [
+     -0.03483646959221611,
+     0.1395752303524972,
+     5
+    ],
+    "C defect adjust|completeness": [
+     4.371548271289309e-05,
+     4.443068193840744e-06,
+     5
+    ],
+    "C defect adjust|eq20_rel": [
+     7.005604475854928e-05,
+     7.156478346655922e-06,
+     5
+    ],
+    "C defect adjust|defect_region_mean": [
+     0.08746930446475742,
+     0.16461542903854437,
+     5
+    ],
+    "C defect adjust|defect_region_sd": [
+     5.140295305450757,
+     0.8969540705644568,
+     5
+    ],
+    "C defect adjust|bg_region_sd": [
+     2.164877138592005e-06,
+     3.901068932339026e-06,
+     5
+    ],
+    "C defect adjust|corr_defect_bg": [
+     -0.00471696209628135,
+     0.008575960134307411,
+     5
+    ],
+    "O accept. unmatched|completeness": [
+     0.00016546677385728494,
+     1.6253139331739365e-05,
+     5
+    ],
+    "O accept. unmatched|eq20_rel": [
+     0.0005679741112790756,
+     0.00011830756526747485,
+     5
+    ],
+    "O accept. unmatched|defect_region_mean": [
+     19.398777828216556,
+     2.240439829679866,
+     5
+    ],
+    "O accept. unmatched|defect_region_sd": [
+     4.038349492549896,
+     0.7415891495247662,
+     5
+    ],
+    "O accept. unmatched|bg_region_sd": [
+     2.781758555173874,
+     0.36715846818547654,
+     5
+    ],
+    "O accept. unmatched|corr_defect_bg": [
+     -0.19995687324825362,
+     0.06206784964920668,
+     5
+    ],
+    "O accept. matched|completeness": [
+     0.00017188373586880822,
+     1.6943442125724324e-05,
+     5
+    ],
+    "O accept. matched|eq20_rel": [
+     0.0003894137108700117,
+     0.0001275866091205963,
+     5
+    ],
+    "O accept. matched|defect_region_mean": [
+     19.480279632409413,
+     2.3467877654163933,
+     5
+    ],
+    "O accept. matched|defect_region_sd": [
+     2.8201632690429683,
+     0.5626105994898597,
+     5
+    ],
+    "O accept. matched|bg_region_sd": [
+     0.9452766751249632,
+     0.2098035595066933,
+     5
+    ],
+    "O accept. matched|corr_defect_bg": [
+     -0.14115677618344005,
+     0.021818767172259026,
+     5
+    ],
+    "O exact counterfactual|completeness": [
+     0.00011060571647438641,
+     1.6098291753020022e-05,
+     5
+    ],
+    "O exact counterfactual|eq20_rel": [
+     NaN,
+     NaN,
+     0
+    ],
+    "O exact counterfactual|defect_region_mean": [
+     18.931172903378805,
+     2.486805528194757,
+     5
+    ],
+    "O exact counterfactual|defect_region_sd": [
+     1.854079035865652e-06,
+     3.025276159560829e-07,
+     5
+    ],
+    "O exact counterfactual|bg_region_sd": [
+     1.040815507506573e-15,
+     1.9858547016380823e-15,
+     5
+    ],
+    "O exact counterfactual|corr_defect_bg": [
+     -7.483020889043068e-10,
+     1.9086528100079822e-09,
+     5
+    ],
+    "N hist. latent|mask_mass_abs": [
+     0.30035251545409364,
+     0.012983789719513358,
+     5
+    ],
+    "N hist. latent|bg_mass_abs": [
+     0.308430572450161,
+     0.04172496688461806,
+     5
+    ],
+    "N hist. latent|pointing_game": [
+     0.9466666666666667,
+     0.04486439003896505,
+     5
+    ],
+    "N hist. latent|mask_auroc": [
+     0.9108854038759324,
+     0.007195804749613012,
+     5
+    ],
+    "N hist. latent|mask_mass_pos": [
+     0.4191156161079804,
+     0.016558906104288187,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|mask_mass_abs": [
+     0.2186733080695073,
+     0.02591406830459079,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|bg_mass_abs": [
+     0.3721819032728672,
+     0.07278506741202809,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|pointing_game": [
+     0.93,
+     0.07374875602026017,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|mask_auroc": [
+     0.8997708911379967,
+     0.01433860280904065,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|mask_mass_pos": [
+     0.29130858172972995,
+     0.0485570979484027,
+     5
+    ],
+    "C sensor noise|mask_mass_abs": [
+     0.16941226432720818,
+     0.010916235089445553,
+     5
+    ],
+    "C sensor noise|bg_mass_abs": [
+     0.22179344887534777,
+     0.059068907487920715,
+     5
+    ],
+    "C sensor noise|pointing_game": [
+     0.6833333333333333,
+     0.13882225525988995,
+     5
+    ],
+    "C sensor noise|mask_auroc": [
+     0.9592438243043636,
+     0.004688024279853364,
+     5
+    ],
+    "C sensor noise|mask_mass_pos": [
+     0.06220349224657791,
+     0.029545725458292794,
+     5
+    ],
+    "C illumination|mask_mass_abs": [
+     0.21203202913204827,
+     0.014059672726918012,
+     5
+    ],
+    "C illumination|bg_mass_abs": [
+     0.06747870527828734,
+     0.013540618272516807,
+     5
+    ],
+    "C illumination|pointing_game": [
+     0.35,
+     0.14559800963950795,
+     5
+    ],
+    "C illumination|mask_auroc": [
+     0.9499869848991613,
+     0.002902046082796321,
+     5
+    ],
+    "C illumination|mask_mass_pos": [
+     0.19900779202580451,
+     0.011228561801569335,
+     5
+    ],
+    "C translation|mask_mass_abs": [
+     0.5045568040510019,
+     0.032558216584536843,
+     5
+    ],
+    "C translation|bg_mass_abs": [
+     0.18141435625652472,
+     0.024070837257215327,
+     5
+    ],
+    "C translation|pointing_game": [
+     0.9966666666666667,
+     0.009254817017326025,
+     5
+    ],
+    "C translation|mask_auroc": [
+     0.9949817496499174,
+     0.001582278792792659,
+     5
+    ],
+    "C translation|mask_mass_pos": [
+     0.5068955906232199,
+     0.031559784737442406,
+     5
+    ],
+    "C defect adjust|mask_mass_abs": [
+     0.9076329306761423,
+     0.004230291383829136,
+     5
+    ],
+    "C defect adjust|bg_mass_abs": [
+     1.9216309551368903e-07,
+     3.1550725649146535e-07,
+     5
+    ],
+    "C defect adjust|pointing_game": [
+     1.0,
+     0.0,
+     5
+    ],
+    "C defect adjust|mask_auroc": [
+     0.9987921962347638,
+     7.933353336915573e-05,
+     5
+    ],
+    "C defect adjust|mask_mass_pos": [
+     0.8363751916090647,
+     0.008863910616374723,
+     5
+    ],
+    "O accept. unmatched|mask_mass_abs": [
+     0.30273477623860046,
+     0.009829553866692254,
+     5
+    ],
+    "O accept. unmatched|bg_mass_abs": [
+     0.3095001301666101,
+     0.04301510119394516,
+     5
+    ],
+    "O accept. unmatched|pointing_game": [
+     0.95,
+     0.052760574634722,
+     5
+    ],
+    "O accept. unmatched|mask_auroc": [
+     0.909287062209504,
+     0.007248194299836395,
+     5
+    ],
+    "O accept. unmatched|mask_mass_pos": [
+     0.42202924999097985,
+     0.014644072154674176,
+     5
+    ],
+    "O accept. matched|mask_mass_abs": [
+     0.4764813539385796,
+     0.019945599050699536,
+     5
+    ],
+    "O accept. matched|bg_mass_abs": [
+     0.11027999273190896,
+     0.022627525111836858,
+     5
+    ],
+    "O accept. matched|pointing_game": [
+     0.9866666666666667,
+     0.0269821964118118,
+     5
+    ],
+    "O accept. matched|mask_auroc": [
+     0.9539407023776973,
+     0.003886184200934373,
+     5
+    ],
+    "O accept. matched|mask_mass_pos": [
+     0.6046925119062265,
+     0.021252111643059048,
+     5
+    ],
+    "O exact counterfactual|mask_mass_abs": [
+     0.9876184731721878,
+     0.0006743938927925738,
+     5
+    ],
+    "O exact counterfactual|bg_mass_abs": [
+     5.029849503105736e-10,
+     9.034112409736093e-10,
+     5
+    ],
+    "O exact counterfactual|pointing_game": [
+     1.0,
+     0.0,
+     5
+    ],
+    "O exact counterfactual|mask_auroc": [
+     0.9993859670275166,
+     5.463548758348228e-05,
+     5
+    ],
+    "O exact counterfactual|mask_mass_pos": [
+     0.9991879612207413,
+     0.00024265605548503627,
+     5
+    ],
+    "Saliency abs(g)|mask_mass_abs": [
+     0.21067153352002302,
+     0.00971374027219323,
+     5
+    ],
+    "Saliency abs(g)|bg_mass_abs": [
+     0.18818982397516568,
+     0.04049315417167322,
+     5
+    ],
+    "Saliency abs(g)|pointing_game": [
+     0.67,
+     0.19157694770865322,
+     5
+    ],
+    "Saliency abs(g)|mask_auroc": [
+     0.9427782641416748,
+     0.004157682439956508,
+     5
+    ],
+    "Gradient x Input|mask_mass_abs": [
+     0.21510927086075146,
+     0.013922212020793556,
+     5
+    ],
+    "Gradient x Input|bg_mass_abs": [
+     0.06775582542642952,
+     0.01347987207019562,
+     5
+    ],
+    "Gradient x Input|pointing_game": [
+     0.38333333333333336,
+     0.12330111819968692,
+     5
+    ],
+    "Gradient x Input|mask_auroc": [
+     0.9476105092598639,
+     0.0029427534760112233,
+     5
+    ],
+    "Gradient x Input|mask_mass_pos": [
+     0.21007371824234725,
+     0.01580967692374676,
+     5
+    ],
+    "SmoothGrad abs(E g)|mask_mass_abs": [
+     0.16131356564039984,
+     0.022921219194904027,
+     5
+    ],
+    "SmoothGrad abs(E g)|bg_mass_abs": [
+     0.3254012458523115,
+     0.0490685981933616,
+     5
+    ],
+    "SmoothGrad abs(E g)|pointing_game": [
+     0.7733333333333332,
+     0.0860747738253907,
+     5
+    ],
+    "SmoothGrad abs(E g)|mask_auroc": [
+     0.9123954965357288,
+     0.01514747569316122,
+     5
+    ],
+    "IG black|mask_mass_abs": [
+     0.2588340538740158,
+     0.014263185179740385,
+     5
+    ],
+    "IG black|bg_mass_abs": [
+     0.08341298936555783,
+     0.012164011877711815,
+     5
+    ],
+    "IG black|pointing_game": [
+     0.6266666666666667,
+     0.11008953983200413,
+     5
+    ],
+    "IG black|mask_auroc": [
+     0.9576144336450525,
+     0.0017780496100807655,
+     5
+    ],
+    "IG black|mask_mass_pos": [
+     0.2522844303771853,
+     0.017404440095685102,
+     5
+    ],
+    "IG mean image|mask_mass_abs": [
+     0.3146253361552954,
+     0.006156434429578038,
+     5
+    ],
+    "IG mean image|bg_mass_abs": [
+     0.2605187780037522,
+     0.038737145510656,
+     5
+    ],
+    "IG mean image|pointing_game": [
+     0.9266666666666665,
+     0.05194253168417846,
+     5
+    ],
+    "IG mean image|mask_auroc": [
+     0.9095318785824474,
+     0.009521177157543036,
+     5
+    ],
+    "IG mean image|mask_mass_pos": [
+     0.43715722049276035,
+     0.011865367489653326,
+     5
+    ],
+    "Expected Gradients|mask_mass_abs": [
+     0.2864543072630962,
+     0.009833771033123934,
+     5
+    ],
+    "Expected Gradients|bg_mass_abs": [
+     0.2781038781503836,
+     0.03894724404833832,
+     5
+    ],
+    "Expected Gradients|pointing_game": [
+     0.9233333333333335,
+     0.04533915871055045,
+     5
+    ],
+    "Expected Gradients|mask_auroc": [
+     0.9160390401224043,
+     0.007825091811052379,
+     5
+    ],
+    "Expected Gradients|mask_mass_pos": [
+     0.4106152516106764,
+     0.014124575307614766,
+     5
+    ],
+    "rank|N hist. latent~C sensor noise": [
+     0.5780294136967373,
+     0.0437774610708129,
+     5
+    ],
+    "rank|N hist. latent~O accept. matched": [
+     0.5414189993429545,
+     0.029085928373068136,
+     5
+    ],
+    "rank|N hist. latent~O accept. unmatched": [
+     0.864972286755455,
+     0.015206381489475097,
+     5
+    ],
+    "rank|N hist. latent~Expected Gradients": [
+     0.7980020975121124,
+     0.022308360303582533,
+     5
+    ],
+    "rank|C sensor noise~O accept. matched": [
+     0.6835159426475983,
+     0.07547434626599804,
+     5
+    ],
+    "rank|C sensor noise~O accept. unmatched": [
+     0.5784025194527833,
+     0.044536999631757175,
+     5
+    ],
+    "rank|C sensor noise~Expected Gradients": [
+     0.6262413051229039,
+     0.04433605858873126,
+     5
+    ],
+    "rank|O accept. matched~O accept. unmatched": [
+     0.5408204482860456,
+     0.03000465905346362,
+     5
+    ],
+    "rank|O accept. matched~Expected Gradients": [
+     0.5824793068195591,
+     0.02801242413319153,
+     5
+    ],
+    "rank|O accept. unmatched~Expected Gradients": [
+     0.7961427109888863,
+     0.024602913140672228,
+     5
+    ],
+    "C defect adjust|faith_abs|defect removal": [
+     0.8371547652125593,
+     0.06684965585167754,
+     5
+    ],
+    "C defect adjust|faith_abs|background change": [
+     0.19156562227243476,
+     0.10935370448877461,
+     5
+    ],
+    "C defect adjust|faith_abs|illumination change": [
+     0.5772492358988609,
+     0.12025121013842256,
+     5
+    ],
+    "C defect adjust|faith_abs|texture change": [
+     0.33481522645179224,
+     0.07216744783405364,
+     5
+    ],
+    "C defect adjust|faith_spearman_abs": [
+     0.48519621245891187,
+     0.06969091897456041,
+     5
+    ],
+    "C defect adjust|faith_sgn|defect removal": [
+     0.30455690439665095,
+     0.1691734041927273,
+     5
+    ],
+    "C defect adjust|faith_sgn|background change": [
+     0.014884088669270063,
+     0.13832184599487485,
+     5
+    ],
+    "C defect adjust|faith_sgn|illumination change": [
+     0.17280294507489852,
+     0.1732473819143388,
+     5
+    ],
+    "C defect adjust|faith_sgn|texture change": [
+     0.1540150333295245,
+     0.05493015225846291,
+     5
+    ],
+    "C defect adjust|faith_pearson_sgn": [
+     0.161564742867586,
+     0.10352578155455482,
+     5
+    ],
+    "C defect adjust|bg_edit_pearson_sgn": [
+     0.014884088669270063,
+     0.13832184599487485,
+     5
+    ],
+    "C illumination|faith_abs|defect removal": [
+     -0.07817727146429565,
+     0.08903398181154508,
+     5
+    ],
+    "C illumination|faith_abs|background change": [
+     -0.0008446790775215318,
+     0.1691298350008166,
+     5
+    ],
+    "C illumination|faith_abs|illumination change": [
+     0.430097249235899,
+     0.09881508345983542,
+     5
+    ],
+    "C illumination|faith_abs|texture change": [
+     0.15958877465962767,
+     0.2225468807337078,
+     5
+    ],
+    "C illumination|faith_spearman_abs": [
+     0.12766601833842736,
+     0.0564592989218021,
+     5
+    ],
+    "C illumination|faith_sgn|defect removal": [
+     0.01565976829307179,
+     0.22300824225475102,
+     5
+    ],
+    "C illumination|faith_sgn|background change": [
+     0.09695597019395416,
+     0.22911319272223343,
+     5
+    ],
+    "C illumination|faith_sgn|illumination change": [
+     0.12061075062167437,
+     0.15545287518796258,
+     5
+    ],
+    "C illumination|faith_sgn|texture change": [
+     -0.03480602850038314,
+     0.20515512270346384,
+     5
+    ],
+    "C illumination|faith_pearson_sgn": [
+     0.04960511515207929,
+     0.10731064151954195,
+     5
+    ],
+    "C illumination|bg_edit_pearson_sgn": [
+     0.09695597019395416,
+     0.22911319272223343,
+     5
+    ],
+    "C sensor noise|faith_abs|defect removal": [
+     0.09201444845790499,
+     0.12516928821218795,
+     5
+    ],
+    "C sensor noise|faith_abs|background change": [
+     0.04031119755487636,
+     0.1474179220334725,
+     5
+    ],
+    "C sensor noise|faith_abs|illumination change": [
+     0.5830730758544042,
+     0.10042173097574754,
+     5
+    ],
+    "C sensor noise|faith_abs|texture change": [
+     0.18921922756321202,
+     0.13365079814862935,
+     5
+    ],
+    "C sensor noise|faith_spearman_abs": [
+     0.22615448735759935,
+     0.04235669861217947,
+     5
+    ],
+    "C sensor noise|faith_sgn|defect removal": [
+     0.6402404312095977,
+     0.13050411973502096,
+     5
+    ],
+    "C sensor noise|faith_sgn|background change": [
+     0.4185367971721038,
+     0.22118588012022608,
+     5
+    ],
+    "C sensor noise|faith_sgn|illumination change": [
+     0.05582074944962399,
+     0.1468382590534352,
+     5
+    ],
+    "C sensor noise|faith_sgn|texture change": [
+     0.08736195948433645,
+     0.1534776810795646,
+     5
+    ],
+    "C sensor noise|faith_pearson_sgn": [
+     0.30048998432891555,
+     0.07780490165663866,
+     5
+    ],
+    "C sensor noise|bg_edit_pearson_sgn": [
+     0.4185367971721038,
+     0.22118588012022608,
+     5
+    ],
+    "C translation|faith_abs|defect removal": [
+     0.8840566824117811,
+     0.05229991206704376,
+     5
+    ],
+    "C translation|faith_abs|background change": [
+     0.2742984162267297,
+     0.21458243621227835,
+     5
+    ],
+    "C translation|faith_abs|illumination change": [
+     0.6750986385106976,
+     0.07942249197654598,
+     5
+    ],
+    "C translation|faith_abs|texture change": [
+     0.34848569046957495,
+     0.09092030181667274,
+     5
+    ],
+    "C translation|faith_spearman_abs": [
+     0.5454848569046958,
+     0.08332550798617742,
+     5
+    ],
+    "C translation|faith_sgn|defect removal": [
+     -0.1385637078248551,
+     0.1972627591328451,
+     5
+    ],
+    "C translation|faith_sgn|background change": [
+     0.03745677789745465,
+     0.11070237104148557,
+     5
+    ],
+    "C translation|faith_sgn|illumination change": [
+     0.07949776292302264,
+     0.11752554893172161,
+     5
+    ],
+    "C translation|faith_sgn|texture change": [
+     0.11787131322683722,
+     0.2082159851308316,
+     5
+    ],
+    "C translation|faith_pearson_sgn": [
+     0.02406553655561485,
+     0.08359068067576406,
+     5
+    ],
+    "C translation|bg_edit_pearson_sgn": [
+     0.03745677789745465,
+     0.11070237104148557,
+     5
+    ],
+    "Expected Gradients|faith_abs|defect removal": [
+     0.5540983606557378,
+     0.13876971540377134,
+     5
+    ],
+    "Expected Gradients|faith_abs|background change": [
+     0.37753820505696034,
+     0.28189713861508875,
+     5
+    ],
+    "Expected Gradients|faith_abs|illumination change": [
+     0.7902306196165604,
+     0.0773796293151994,
+     5
+    ],
+    "Expected Gradients|faith_abs|texture change": [
+     0.25314809669352606,
+     0.09429669529794141,
+     5
+    ],
+    "Expected Gradients|faith_spearman_abs": [
+     0.49375382050569616,
+     0.09195128499171769,
+     5
+    ],
+    "Expected Gradients|faith_sgn|defect removal": [
+     0.8244553609078024,
+     0.06845528720461411,
+     5
+    ],
+    "Expected Gradients|faith_sgn|background change": [
+     0.6550701788383949,
+     0.14594281186060923,
+     5
+    ],
+    "Expected Gradients|faith_sgn|illumination change": [
+     0.225074380186408,
+     0.10894533447324434,
+     5
+    ],
+    "Expected Gradients|faith_sgn|texture change": [
+     0.22289291421008578,
+     0.1584978415827184,
+     5
+    ],
+    "Expected Gradients|faith_pearson_sgn": [
+     0.4818732085356728,
+     0.06762388707537831,
+     5
+    ],
+    "Expected Gradients|bg_edit_pearson_sgn": [
+     0.6550701788383949,
+     0.14594281186060923,
+     5
+    ],
+    "Gradient x Input|faith_abs|defect removal": [
+     0.036110030564045575,
+     0.09830178220710867,
+     5
+    ],
+    "Gradient x Input|faith_abs|background change": [
+     0.024617949430397346,
+     0.18413502580623253,
+     5
+    ],
+    "Gradient x Input|faith_abs|illumination change": [
+     0.38909697138093924,
+     0.04566132267569848,
+     5
+    ],
+    "Gradient x Input|faith_abs|texture change": [
+     0.13232564601278135,
+     0.16273935351366298,
+     5
+    ],
+    "Gradient x Input|faith_spearman_abs": [
+     0.1455376493470409,
+     0.061920714842206674,
+     5
+    ],
+    "Gradient x Input|faith_sgn|defect removal": [
+     0.3181906201340525,
+     0.09947617827744763,
+     5
+    ],
+    "Gradient x Input|faith_sgn|background change": [
+     -0.034550489942691096,
+     0.3089103624282882,
+     5
+    ],
+    "Gradient x Input|faith_sgn|illumination change": [
+     -0.036004347966866676,
+     0.0650277446448093,
+     5
+    ],
+    "Gradient x Input|faith_sgn|texture change": [
+     0.015118151340240105,
+     0.18172996587087645,
+     5
+    ],
+    "Gradient x Input|faith_pearson_sgn": [
+     0.0656884833911837,
+     0.08638412776265805,
+     5
+    ],
+    "Gradient x Input|bg_edit_pearson_sgn": [
+     -0.034550489942691096,
+     0.3089103624282882,
+     5
+    ],
+    "IG black|faith_abs|defect removal": [
+     0.4970158377327037,
+     0.09236607295338731,
+     5
+    ],
+    "IG black|faith_abs|background change": [
+     0.023350930814115035,
+     0.20564143330400217,
+     5
+    ],
+    "IG black|faith_abs|illumination change": [
+     0.4463573214781885,
+     0.1509008628005104,
+     5
+    ],
+    "IG black|faith_abs|texture change": [
+     0.21491525423728822,
+     0.16120500599123724,
+     5
+    ],
+    "IG black|faith_spearman_abs": [
+     0.29540983606557386,
+     0.09283886717500454,
+     5
+    ],
+    "IG black|faith_sgn|defect removal": [
+     0.3205448857059502,
+     0.10683560926865017,
+     5
+    ],
+    "IG black|faith_sgn|background change": [
+     0.31014134846438995,
+     0.10693684903381513,
+     5
+    ],
+    "IG black|faith_sgn|illumination change": [
+     0.20788136992307787,
+     0.11113764175319711,
+     5
+    ],
+    "IG black|faith_sgn|texture change": [
+     0.10456072708195925,
+     0.11159841727304519,
+     5
+    ],
+    "IG black|faith_pearson_sgn": [
+     0.23578208279384433,
+     0.06193592315523483,
+     5
+    ],
+    "IG black|bg_edit_pearson_sgn": [
+     0.31014134846438995,
+     0.10693684903381513,
+     5
+    ],
+    "IG mean image|faith_abs|defect removal": [
+     0.5606223951097528,
+     0.12746894733910397,
+     5
+    ],
+    "IG mean image|faith_abs|background change": [
+     0.4182272853570437,
+     0.23592576164861628,
+     5
+    ],
+    "IG mean image|faith_abs|illumination change": [
+     0.7682022784106697,
+     0.08889195994841753,
+     5
+    ],
+    "IG mean image|faith_abs|texture change": [
+     0.25751597666018344,
+     0.09416774829838122,
+     5
+    ],
+    "IG mean image|faith_spearman_abs": [
+     0.5011419838844124,
+     0.06062264863995562,
+     5
+    ],
+    "IG mean image|faith_sgn|defect removal": [
+     0.8035757025123568,
+     0.06535369960677866,
+     5
+    ],
+    "IG mean image|faith_sgn|background change": [
+     0.6149199278347411,
+     0.1494254471333215,
+     5
+    ],
+    "IG mean image|faith_sgn|illumination change": [
+     0.1933184886734136,
+     0.12689453760458835,
+     5
+    ],
+    "IG mean image|faith_sgn|texture change": [
+     0.2076373888737671,
+     0.16670351113582482,
+     5
+    ],
+    "IG mean image|faith_pearson_sgn": [
+     0.45486287697356964,
+     0.07372852823293435,
+     5
+    ],
+    "IG mean image|bg_edit_pearson_sgn": [
+     0.6149199278347411,
+     0.1494254471333215,
+     5
+    ],
+    "N hist. latent|faith_abs|defect removal": [
+     0.515187552097805,
+     0.1267906897159422,
+     5
+    ],
+    "N hist. latent|faith_abs|background change": [
+     0.39294248402333987,
+     0.2729487492884696,
+     5
+    ],
+    "N hist. latent|faith_abs|illumination change": [
+     0.8032120033342597,
+     0.06461390080614389,
+     5
+    ],
+    "N hist. latent|faith_abs|texture change": [
+     0.24910252848013342,
+     0.08714519491810062,
+     5
+    ],
+    "N hist. latent|faith_spearman_abs": [
+     0.4901111419838845,
+     0.07906941496126256,
+     5
+    ],
+    "N hist. latent|faith_sgn|defect removal": [
+     0.8068117816489128,
+     0.057112132926886355,
+     5
+    ],
+    "N hist. latent|faith_sgn|background change": [
+     0.6916335729281798,
+     0.10598158296126575,
+     5
+    ],
+    "N hist. latent|faith_sgn|illumination change": [
+     0.2025984363720191,
+     0.12237851258710593,
+     5
+    ],
+    "N hist. latent|faith_sgn|texture change": [
+     0.2153009366007667,
+     0.15462917250530672,
+     5
+    ],
+    "N hist. latent|faith_pearson_sgn": [
+     0.47908618188746965,
+     0.05905904604965747,
+     5
+    ],
+    "N hist. latent|bg_edit_pearson_sgn": [
+     0.6916335729281798,
+     0.10598158296126575,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_abs|defect removal": [
+     0.5307696582383997,
+     0.1555375303870331,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_abs|background change": [
+     0.2855459849958323,
+     0.300173638316903,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_abs|illumination change": [
+     0.8149930536260074,
+     0.053485011121208584,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_abs|texture change": [
+     0.25908307863295366,
+     0.11748975324195712,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_spearman_abs": [
+     0.47259794387329823,
+     0.09460030254869257,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_sgn|defect removal": [
+     0.8355183590000207,
+     0.06098991847041327,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_sgn|background change": [
+     0.21934084236317214,
+     0.24198290771917208,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_sgn|illumination change": [
+     0.23362076102112,
+     0.13730006471754266,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_sgn|texture change": [
+     0.2079244254793946,
+     0.16753477843032036,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|faith_pearson_sgn": [
+     0.37410109696592686,
+     0.0965366599132391,
+     5
+    ],
+    "N hist. pixel-Gauss (diag)|bg_edit_pearson_sgn": [
+     0.21934084236317214,
+     0.24198290771917208,
+     5
+    ],
+    "O accept. matched|faith_abs|defect removal": [
+     0.7453848291191999,
+     0.0745107387711048,
+     5
+    ],
+    "O accept. matched|faith_abs|background change": [
+     0.20657960544595727,
+     0.13900194489642007,
+     5
+    ],
+    "O accept. matched|faith_abs|illumination change": [
+     0.7017949430397336,
+     0.07811267122232708,
+     5
+    ],
+    "O accept. matched|faith_abs|texture change": [
+     0.3504862461794943,
+     0.10793053496097536,
+     5
+    ],
+    "O accept. matched|faith_spearman_abs": [
+     0.5010614059460963,
+     0.07129102750989484,
+     5
+    ],
+    "O accept. matched|faith_sgn|defect removal": [
+     0.9431647279114499,
+     0.019957278619416513,
+     5
+    ],
+    "O accept. matched|faith_sgn|background change": [
+     0.3199227112935758,
+     0.2158694940540167,
+     5
+    ],
+    "O accept. matched|faith_sgn|illumination change": [
+     0.20807543765444106,
+     0.1238503638099832,
+     5
+    ],
+    "O accept. matched|faith_sgn|texture change": [
+     0.20684640507228558,
+     0.19080820988017355,
+     5
+    ],
+    "O accept. matched|faith_pearson_sgn": [
+     0.4195023204829381,
+     0.0888926273402465,
+     5
+    ],
+    "O accept. matched|bg_edit_pearson_sgn": [
+     0.3199227112935758,
+     0.2158694940540167,
+     5
+    ],
+    "O accept. unmatched|faith_abs|defect removal": [
+     0.5173437065851626,
+     0.15259677505451696,
+     5
+    ],
+    "O accept. unmatched|faith_abs|background change": [
+     0.3816282300639067,
+     0.3208943222215551,
+     5
+    ],
+    "O accept. unmatched|faith_abs|illumination change": [
+     0.8072020005557101,
+     0.06764228857052858,
+     5
+    ],
+    "O accept. unmatched|faith_abs|texture change": [
+     0.2676743539872187,
+     0.08561778233581713,
+     5
+    ],
+    "O accept. unmatched|faith_spearman_abs": [
+     0.49346207279799953,
+     0.09945110778270913,
+     5
+    ],
+    "O accept. unmatched|faith_sgn|defect removal": [
+     0.8096509364900928,
+     0.06580707038443832,
+     5
+    ],
+    "O accept. unmatched|faith_sgn|background change": [
+     0.681654082100701,
+     0.12891534524649564,
+     5
+    ],
+    "O accept. unmatched|faith_sgn|illumination change": [
+     0.2050852148016679,
+     0.12610679919373644,
+     5
+    ],
+    "O accept. unmatched|faith_sgn|texture change": [
+     0.21096454707593776,
+     0.15671189385793982,
+     5
+    ],
+    "O accept. unmatched|faith_pearson_sgn": [
+     0.47683869511709986,
+     0.0628988853212456,
+     5
+    ],
+    "O accept. unmatched|bg_edit_pearson_sgn": [
+     0.681654082100701,
+     0.12891534524649564,
+     5
+    ],
+    "O exact counterfactual|faith_abs|defect removal": [
+     0.8847013059183109,
+     0.01923860899800971,
+     5
+    ],
+    "O exact counterfactual|faith_abs|background change": [
+     0.15562436248570694,
+     0.1576081165379896,
+     5
+    ],
+    "O exact counterfactual|faith_abs|illumination change": [
+     0.585084745762712,
+     0.1155143242426602,
+     5
+    ],
+    "O exact counterfactual|faith_abs|texture change": [
+     0.3022061683801056,
+     0.09433766937727776,
+     5
+    ],
+    "O exact counterfactual|faith_spearman_abs": [
+     0.48190414563670886,
+     0.08421889506792629,
+     5
+    ],
+    "O exact counterfactual|faith_sgn|defect removal": [
+     0.9999091996151076,
+     3.791911714632881e-05,
+     5
+    ],
+    "O exact counterfactual|faith_sgn|background change": [
+     -0.0863493802711289,
+     0.14634037212674889,
+     5
+    ],
+    "O exact counterfactual|faith_sgn|illumination change": [
+     0.21577438565136356,
+     0.1352715861328989,
+     5
+    ],
+    "O exact counterfactual|faith_sgn|texture change": [
+     0.18869416726976151,
+     0.21001559678680143,
+     5
+    ],
+    "O exact counterfactual|faith_pearson_sgn": [
+     0.32950709306627596,
+     0.07021102637106316,
+     5
+    ],
+    "O exact counterfactual|bg_edit_pearson_sgn": [
+     -0.0863493802711289,
+     0.14634037212674889,
+     5
+    ],
+    "Saliency abs(g)|faith_abs|defect removal": [
+     0.06799666574048348,
+     0.0984567576535374,
+     5
+    ],
+    "Saliency abs(g)|faith_abs|background change": [
+     0.11265351486524038,
+     0.10362025203668246,
+     5
+    ],
+    "Saliency abs(g)|faith_abs|illumination change": [
+     0.5535204223395389,
+     0.057744918562486536,
+     5
+    ],
+    "Saliency abs(g)|faith_abs|texture change": [
+     0.20640177827174222,
+     0.16574405863497838,
+     5
+    ],
+    "Saliency abs(g)|faith_spearman_abs": [
+     0.2351430953042512,
+     0.049214149549667394,
+     5
+    ],
+    "SmoothGrad abs(E g)|faith_abs|defect removal": [
+     0.7848624617949432,
+     0.06470607382424574,
+     5
+    ],
+    "SmoothGrad abs(E g)|faith_abs|background change": [
+     0.24260072242289527,
+     0.30039453714692405,
+     5
+    ],
+    "SmoothGrad abs(E g)|faith_abs|illumination change": [
+     0.8098582939705474,
+     0.05171647548064379,
+     5
+    ],
+    "SmoothGrad abs(E g)|faith_abs|texture change": [
+     0.3435287579883302,
+     0.09164624232353642,
+     5
+    ],
+    "SmoothGrad abs(E g)|faith_spearman_abs": [
+     0.545212559044179,
+     0.09114304591379611,
+     5
+    ],
+    "edit|defect removal|mean_abs_delta": [
+     18.599883315563204,
+     2.438841314480775,
+     5
+    ],
+    "edit|background change|mean_abs_delta": [
+     4.129696100950242,
+     0.6080761436519557,
+     5
+    ],
+    "edit|illumination change|mean_abs_delta": [
+     2.590423617362976,
+     0.24075537655405269,
+     5
+    ],
+    "edit|texture change|mean_abs_delta": [
+     2.0444812685251237,
+     0.4212459640307381,
+     5
+    ]
+   },
+   "margin": {
+    "ess": [
+     146.79662581122136,
+     25.177063753069756,
+     5
+    ],
+    "fx": [
+     10.387108129660287,
+     1.10086159405068,
+     5
+    ],
+    "O pore unmatched|completeness": [
+     0.0002867954883064764,
+     8.587124826992375e-05,
+     5
+    ],
+    "O pore unmatched|eq20_rel": [
+     0.0003758582659550787,
+     0.0001510692366904915,
+     5
+    ],
+    "O pore unmatched|defect_region_mean": [
+     18.973456627527874,
+     1.0675375018640323,
+     5
+    ],
+    "O pore unmatched|defect_region_sd": [
+     5.601381376584371,
+     0.7310170608442551,
+     5
+    ],
+    "O pore unmatched|bg_region_sd": [
+     4.7117764790852865,
+     0.3248923149049605,
+     5
+    ],
+    "O pore unmatched|corr_defect_bg": [
+     -0.08262431633619902,
+     0.07330571730429956,
+     5
+    ],
+    "O pore matched|completeness": [
+     0.00019913187454221768,
+     3.1880810732601285e-05,
+     5
+    ],
+    "O pore matched|eq20_rel": [
+     0.0003254086790063108,
+     5.329215075784293e-05,
+     5
+    ],
+    "O pore matched|defect_region_mean": [
+     19.23815342267354,
+     1.2683398648481654,
+     5
+    ],
+    "O pore matched|defect_region_sd": [
+     4.644300651550293,
+     0.539137951514956,
+     5
+    ],
+    "O pore matched|bg_region_sd": [
+     1.4979469935099285,
+     0.33860611030354565,
+     5
+    ],
+    "O pore matched|corr_defect_bg": [
+     -0.028306515673951555,
+     0.05363263122594143,
+     5
+    ],
+    "O pore exact counterfactual|completeness": [
+     0.00012318139638561358,
+     1.850217067774057e-05,
+     5
+    ],
+    "O pore exact counterfactual|eq20_rel": [
+     NaN,
+     NaN,
+     0
+    ],
+    "O pore exact counterfactual|defect_region_mean": [
+     19.844487892786663,
+     0.9160265766268901,
+     5
+    ],
+    "O pore exact counterfactual|defect_region_sd": [
+     2.027034547846067e-06,
+     2.0061057920649033e-07,
+     5
+    ],
+    "O pore exact counterfactual|bg_region_sd": [
+     4.016109741192413e-16,
+     1.0481559890539471e-15,
+     5
+    ],
+    "O pore exact counterfactual|corr_defect_bg": [
+     -7.435963282157824e-10,
+     2.0720282986781875e-09,
+     5
+    ],
+    "O pore unmatched|mask_mass_abs": [
+     0.21593095575769744,
+     0.014605442955344538,
+     5
+    ],
+    "O pore unmatched|bg_mass_abs": [
+     0.36572609265645345,
+     0.031363201329175174,
+     5
+    ],
+    "O pore unmatched|pointing_game": [
+     0.9,
+     0.09706533975967192,
+     5
+    ],
+    "O pore unmatched|mask_auroc": [
+     0.8919158040846307,
+     0.013986408540931075,
+     5
+    ],
+    "O pore unmatched|mask_mass_pos": [
+     0.319686443010966,
+     0.022046972671340873,
+     5
+    ],
+    "O pore matched|mask_mass_abs": [
+     0.3580517774323623,
+     0.02631438258033124,
+     5
+    ],
+    "O pore matched|bg_mass_abs": [
+     0.13764808048804603,
+     0.02478272398653942,
+     5
+    ],
+    "O pore matched|pointing_game": [
+     0.9733333333333334,
+     0.03462835445611898,
+     5
+    ],
+    "O pore matched|mask_auroc": [
+     0.9450428822937897,
+     0.0046766727154391174,
+     5
+    ],
+    "O pore matched|mask_mass_pos": [
+     0.48486191699902215,
+     0.029243500960913205,
+     5
+    ],
+    "O pore exact counterfactual|mask_mass_abs": [
+     0.9157103065649668,
+     0.013663067121835055,
+     5
+    ],
+    "O pore exact counterfactual|bg_mass_abs": [
+     1.1527948336661117e-10,
+     2.7310161580938354e-10,
+     5
+    ],
+    "O pore exact counterfactual|pointing_game": [
+     0.9933333333333334,
+     0.018509634034651983,
+     5
+    ],
+    "O pore exact counterfactual|mask_auroc": [
+     0.9975137773972337,
+     0.000139191789867467,
+     5
+    ],
+    "O pore exact counterfactual|mask_mass_pos": [
+     0.9293454559644063,
+     0.0158227924660962,
+     5
+    ],
+    "Gradient x Input|mask_mass_abs": [
+     0.1662399678428968,
+     0.020610463108507754,
+     5
+    ],
+    "Gradient x Input|bg_mass_abs": [
+     0.07783095718671877,
+     0.012847618563472451,
+     5
+    ],
+    "Gradient x Input|pointing_game": [
+     0.24666666666666667,
+     0.16710007180095676,
+     5
+    ],
+    "Gradient x Input|mask_auroc": [
+     0.9293101143724304,
+     0.00735892668626186,
+     5
+    ],
+    "Gradient x Input|mask_mass_pos": [
+     0.16969461530447008,
+     0.015197774438214106,
+     5
+    ],
+    "IG black|mask_mass_abs": [
+     0.19566575691103932,
+     0.01859311493291164,
+     5
+    ],
+    "IG black|bg_mass_abs": [
+     0.1046099697922667,
+     0.020624660727665917,
+     5
+    ],
+    "IG black|pointing_game": [
+     0.4333333333333333,
+     0.21704469796173956,
+     5
+    ],
+    "IG black|mask_auroc": [
+     0.9411775072445998,
+     0.0066745316272562305,
+     5
+    ],
+    "IG black|mask_mass_pos": [
+     0.2023838293304046,
+     0.013188240126970239,
+     5
+    ],
+    "Expected Gradients|mask_mass_abs": [
+     0.22348010083039602,
+     0.015626199517145185,
+     5
+    ],
+    "Expected Gradients|bg_mass_abs": [
+     0.324787749449412,
+     0.030342373982847226,
+     5
+    ],
+    "Expected Gradients|pointing_game": [
+     0.8933333333333333,
+     0.12553844588989616,
+     5
+    ],
+    "Expected Gradients|mask_auroc": [
+     0.8957948254625524,
+     0.00634329656601528,
+     5
+    ],
+    "Expected Gradients|mask_mass_pos": [
+     0.3281370634337266,
+     0.022295462158373403,
+     5
+    ]
+   },
+   "n": [
+    60.0,
+    0.0,
+    5
+   ]
+  }
+ }
+}

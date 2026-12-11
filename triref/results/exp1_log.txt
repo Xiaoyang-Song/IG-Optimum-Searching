@@ -1,0 +1,11 @@
+[exp1] seed 0 done  fit={'val_rmse': 0.01691480539739132, 'val_r2': 0.9999927878379822}  t=54s
+[exp1] seed 1 done  fit={'val_rmse': 0.016365816816687584, 'val_r2': 0.9999932050704956}  t=101s
+[exp1] seed 2 done  fit={'val_rmse': 0.016865182667970657, 'val_r2': 0.9999929666519165}  t=149s
+[exp1] seed 3 done  fit={'val_rmse': 0.01640021614730358, 'val_r2': 0.9999932646751404}  t=202s
+[exp1] seed 4 done  fit={'val_rmse': 0.018924714997410774, 'val_r2': 0.9999911189079285}  t=254s
+[exp1] seed 5 done  fit={'val_rmse': 0.017565060406923294, 'val_r2': 0.9999920129776001}  t=301s
+[exp1] seed 6 done  fit={'val_rmse': 0.01851613260805607, 'val_r2': 0.9999910593032837}  t=353s
+[exp1] seed 7 done  fit={'val_rmse': 0.016882752999663353, 'val_r2': 0.9999927282333374}  t=401s
+[exp1] seed 8 done  fit={'val_rmse': 0.01600305363535881, 'val_r2': 0.9999934434890747}  t=452s
+[exp1] seed 9 done  fit={'val_rmse': 0.01634049043059349, 'val_r2': 0.9999929666519165}  t=500s
+[exp1] finished in 510s

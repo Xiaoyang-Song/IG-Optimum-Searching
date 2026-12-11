@@ -1,0 +1,749 @@
+{
+ "acc": [
+  0.9891666372617086,
+  0.0015177781304272107,
+  3
+ ],
+ "metrics": {
+  "C affine|completeness_rel": [
+   0.00010612950269811942,
+   3.788784598533725e-05,
+   3
+  ],
+  "C affine|del_auc_black": [
+   0.5477811993658542,
+   0.0502249357150582,
+   3
+  ],
+  "C affine|del_auc_blur": [
+   0.8086698041111231,
+   0.0837037897650039,
+   3
+  ],
+  "C affine|del_auc_mean": [
+   0.6679670968651772,
+   0.005316598844038855,
+   3
+  ],
+  "C affine|eq20_rel": [
+   0.00012927699109224498,
+   4.991817928246177e-05,
+   3
+  ],
+  "C affine|flip_margin_auc_matched": [
+   -0.3209268379653804,
+   0.7790644549765492,
+   3
+  ],
+  "C affine|flip_margin_auc_unmatched": [
+   -0.17264692173417037,
+   0.3897001351154601,
+   3
+  ],
+  "C affine|flip_rate_at10_matched": [
+   0.43520833333333336,
+   0.04971508925521343,
+   3
+  ],
+  "C affine|flip_rate_at10_unmatched": [
+   0.4025,
+   0.04780351746466619,
+   3
+  ],
+  "C affine|flip_rate_at20_matched": [
+   0.750625,
+   0.05668534053101319,
+   3
+  ],
+  "C affine|flip_rate_at20_unmatched": [
+   0.6608333333333333,
+   0.05452503084391879,
+   3
+  ],
+  "C affine|stability_jaccard": [
+   0.7602822374093118,
+   0.024624377722186026,
+   3
+  ],
+  "C pixel noise|completeness_rel": [
+   2.2309027105317607e-05,
+   1.214509169478355e-05,
+   3
+  ],
+  "C pixel noise|del_auc_black": [
+   0.7433009210228919,
+   0.18992323508735037,
+   3
+  ],
+  "C pixel noise|del_auc_blur": [
+   0.8339342810213566,
+   0.020097691933818843,
+   3
+  ],
+  "C pixel noise|del_auc_mean": [
+   0.5794379442185164,
+   0.08279719522412855,
+   3
+  ],
+  "C pixel noise|eq20_rel": [
+   1.881676365646475e-05,
+   1.1080066278822178e-05,
+   3
+  ],
+  "C pixel noise|flip_margin_auc_matched": [
+   -0.08136462481343187,
+   0.26770574652463774,
+   3
+  ],
+  "C pixel noise|flip_margin_auc_unmatched": [
+   -0.08858819642298234,
+   0.13572107431912725,
+   3
+  ],
+  "C pixel noise|flip_rate_at10_matched": [
+   0.42979166666666674,
+   0.20162907133248364,
+   3
+  ],
+  "C pixel noise|flip_rate_at10_unmatched": [
+   0.48166666666666663,
+   0.130429551394886,
+   3
+  ],
+  "C pixel noise|flip_rate_at20_matched": [
+   0.6635416666666666,
+   0.1763831620456372,
+   3
+  ],
+  "C pixel noise|flip_rate_at20_unmatched": [
+   0.6877083333333333,
+   0.13370581817962887,
+   3
+  ],
+  "C pixel noise|rand_spearman": [
+   0.1046156549798435,
+   0.027108905303495388,
+   3
+  ],
+  "C pixel noise|stability_jaccard": [
+   0.6792116975927834,
+   0.048430465549985646,
+   3
+  ],
+  "Expected Gradients|del_auc_black": [
+   0.3937198723604281,
+   0.015509320634306423,
+   3
+  ],
+  "Expected Gradients|del_auc_blur": [
+   0.5953195497145255,
+   0.07040794475634468,
+   3
+  ],
+  "Expected Gradients|del_auc_mean": [
+   0.3740751711279154,
+   0.008185514725609529,
+   3
+  ],
+  "Expected Gradients|flip_margin_auc_matched": [
+   -0.8436537114003052,
+   0.7335156657865015,
+   3
+  ],
+  "Expected Gradients|flip_margin_auc_unmatched": [
+   -0.9983018221589736,
+   0.8362759112338103,
+   3
+  ],
+  "Expected Gradients|flip_rate_at10_matched": [
+   0.8795833333333333,
+   0.043509360586459364,
+   3
+  ],
+  "Expected Gradients|flip_rate_at10_unmatched": [
+   0.875,
+   0.09009013618975012,
+   3
+  ],
+  "Expected Gradients|flip_rate_at20_matched": [
+   0.9497916666666667,
+   0.028893678206360216,
+   3
+  ],
+  "Expected Gradients|flip_rate_at20_unmatched": [
+   0.9379166666666667,
+   0.059107123643774705,
+   3
+  ],
+  "Expected Gradients|rand_spearman": [
+   0.9120299271101963,
+   0.005908555620995138,
+   3
+  ],
+  "Gradient x Input|del_auc_black": [
+   0.33386820770800113,
+   0.059150626051780945,
+   3
+  ],
+  "Gradient x Input|del_auc_blur": [
+   0.8398296288152536,
+   0.04737624934534244,
+   3
+  ],
+  "Gradient x Input|del_auc_mean": [
+   0.6708504549413918,
+   0.036130203277711104,
+   3
+  ],
+  "Gradient x Input|flip_margin_auc_matched": [
+   -0.12156183054205029,
+   0.5763443762964049,
+   3
+  ],
+  "Gradient x Input|flip_margin_auc_unmatched": [
+   -0.1657834382595805,
+   0.42381427292976653,
+   3
+  ],
+  "Gradient x Input|flip_rate_at10_matched": [
+   0.42812500000000003,
+   0.0803303891486916,
+   3
+  ],
+  "Gradient x Input|flip_rate_at10_unmatched": [
+   0.4639583333333333,
+   0.01871708887476184,
+   3
+  ],
+  "Gradient x Input|flip_rate_at20_matched": [
+   0.4539583333333333,
+   0.07277859332655696,
+   3
+  ],
+  "Gradient x Input|flip_rate_at20_unmatched": [
+   0.47979166666666667,
+   0.030830987147591582,
+   3
+  ],
+  "Gradient x Input|rand_spearman": [
+   0.9904368452280049,
+   0.0027438454970037263,
+   3
+  ],
+  "IG black|del_auc_black": [
+   0.3200283773740133,
+   0.032813120217726165,
+   3
+  ],
+  "IG black|del_auc_blur": [
+   0.8430257964134217,
+   0.04215439614908545,
+   3
+  ],
+  "IG black|del_auc_mean": [
+   0.6670778745661178,
+   0.04430751217275514,
+   3
+  ],
+  "IG black|flip_margin_auc_matched": [
+   -0.19080504498134054,
+   0.6566658192168726,
+   3
+  ],
+  "IG black|flip_margin_auc_unmatched": [
+   -0.23740163841789277,
+   0.4632386492333929,
+   3
+  ],
+  "IG black|flip_rate_at10_matched": [
+   0.473125,
+   0.08406934586610466,
+   3
+  ],
+  "IG black|flip_rate_at10_unmatched": [
+   0.5125000000000001,
+   0.016357509253175726,
+   3
+  ],
+  "IG black|flip_rate_at20_matched": [
+   0.5002083333333334,
+   0.08517082089550357,
+   3
+  ],
+  "IG black|flip_rate_at20_unmatched": [
+   0.539375,
+   0.048504339394662706,
+   3
+  ],
+  "IG black|rand_spearman": [
+   0.9903625195130784,
+   0.002848419471968553,
+   3
+  ],
+  "IG mean image|del_auc_black": [
+   0.43373007781803613,
+   0.018329275566177458,
+   3
+  ],
+  "IG mean image|del_auc_blur": [
+   0.5719314963370562,
+   0.06022038956145213,
+   3
+  ],
+  "IG mean image|del_auc_mean": [
+   0.3658486681431532,
+   0.01957354436204771,
+   3
+  ],
+  "N Gauss diag|completeness_rel": [
+   0.0001222143414997845,
+   6.868738832853226e-05,
+   3
+  ],
+  "N Gauss diag|del_auc_black": [
+   0.41858886023362474,
+   0.010789654007247754,
+   3
+  ],
+  "N Gauss diag|del_auc_blur": [
+   0.5754969870299101,
+   0.06062307711759053,
+   3
+  ],
+  "N Gauss diag|del_auc_mean": [
+   0.3633751547833284,
+   0.021363272464920847,
+   3
+  ],
+  "N Gauss diag|eq20_rel": [
+   0.00030843209997328814,
+   0.00011526610747257963,
+   3
+  ],
+  "N Gauss diag|flip_margin_auc_matched": [
+   -0.8126514628560594,
+   0.7302242265662636,
+   3
+  ],
+  "N Gauss diag|flip_margin_auc_unmatched": [
+   -0.9463235181942582,
+   0.7487381896654662,
+   3
+  ],
+  "N Gauss diag|flip_rate_at10_matched": [
+   0.8670833333333333,
+   0.05150125593099525,
+   3
+  ],
+  "N Gauss diag|flip_rate_at10_unmatched": [
+   0.8691666666666666,
+   0.06691147625900726,
+   3
+  ],
+  "N Gauss diag|flip_rate_at20_matched": [
+   0.9393750000000001,
+   0.037776049482371024,
+   3
+  ],
+  "N Gauss diag|flip_rate_at20_unmatched": [
+   0.9258333333333333,
+   0.05581397562688856,
+   3
+  ],
+  "N Gauss diag|stability_jaccard": [
+   0.7325939243116784,
+   0.061589663826607355,
+   3
+  ],
+  "N Gauss full (LW)|completeness_rel": [
+   0.00013463266178102154,
+   7.323286896972851e-05,
+   3
+  ],
+  "N Gauss full (LW)|del_auc_black": [
+   0.4062875288476547,
+   0.006847972641243959,
+   3
+  ],
+  "N Gauss full (LW)|del_auc_blur": [
+   0.6029734343290328,
+   0.054801636667002315,
+   3
+  ],
+  "N Gauss full (LW)|del_auc_mean": [
+   0.3730184858540693,
+   0.008662676824671853,
+   3
+  ],
+  "N Gauss full (LW)|eq20_rel": [
+   0.0002165705738794562,
+   8.690009846143166e-05,
+   3
+  ],
+  "N Gauss full (LW)|flip_margin_auc_matched": [
+   -0.8509598284336971,
+   0.8388079349936256,
+   3
+  ],
+  "N Gauss full (LW)|flip_margin_auc_unmatched": [
+   -0.9992823119440194,
+   0.9017151227492329,
+   3
+  ],
+  "N Gauss full (LW)|flip_rate_at10_matched": [
+   0.8729166666666667,
+   0.04258541044775172,
+   3
+  ],
+  "N Gauss full (LW)|flip_rate_at10_unmatched": [
+   0.88125,
+   0.05526421337392603,
+   3
+  ],
+  "N Gauss full (LW)|flip_rate_at20_matched": [
+   0.945625,
+   0.032715018506351314,
+   3
+  ],
+  "N Gauss full (LW)|flip_rate_at20_unmatched": [
+   0.9375,
+   0.062161637504611005,
+   3
+  ],
+  "N Gauss full (LW)|rand_spearman": [
+   0.8615491529026461,
+   0.013987894177867256,
+   3
+  ],
+  "N Gauss full (LW)|stability_jaccard": [
+   0.7072691415022261,
+   0.08043091213852417,
+   3
+  ],
+  "O class-j matched|completeness_rel": [
+   0.00011958870664481462,
+   3.537474322260802e-05,
+   3
+  ],
+  "O class-j matched|del_auc_black": [
+   0.4195330289502939,
+   0.023161337167847313,
+   3
+  ],
+  "O class-j matched|del_auc_blur": [
+   0.5991678211341301,
+   0.06414951156189705,
+   3
+  ],
+  "O class-j matched|del_auc_mean": [
+   0.3803029253830512,
+   0.011778555563392058,
+   3
+  ],
+  "O class-j matched|eq20_rel": [
+   0.00024175005433107796,
+   0.00011372687059778116,
+   3
+  ],
+  "O class-j matched|flip_margin_auc_matched": [
+   -1.1979305401615177,
+   1.251336425325248,
+   3
+  ],
+  "O class-j matched|flip_margin_auc_unmatched": [
+   -1.12107812866879,
+   1.1371502913139826,
+   3
+  ],
+  "O class-j matched|flip_rate_at10_matched": [
+   0.9639583333333333,
+   0.007814511849122987,
+   3
+  ],
+  "O class-j matched|flip_rate_at10_unmatched": [
+   0.916875,
+   0.026485134315804484,
+   3
+  ],
+  "O class-j matched|flip_rate_at20_matched": [
+   0.9772916666666668,
+   0.03338360925336703,
+   3
+  ],
+  "O class-j matched|flip_rate_at20_unmatched": [
+   0.96,
+   0.024400805428116373,
+   3
+  ],
+  "O class-j matched|rand_spearman": [
+   0.9595597819167856,
+   0.0032844607311744226,
+   3
+  ],
+  "O class-j matched|stability_jaccard": [
+   0.8273528388537864,
+   0.02050218495572126,
+   3
+  ],
+  "O class-j unmatched|completeness_rel": [
+   0.00014712160225220335,
+   9.261319241776522e-05,
+   3
+  ],
+  "O class-j unmatched|del_auc_black": [
+   0.40817568945388,
+   0.01890898279111843,
+   3
+  ],
+  "O class-j unmatched|del_auc_blur": [
+   0.6031622684498629,
+   0.05046338201094101,
+   3
+  ],
+  "O class-j unmatched|del_auc_mean": [
+   0.37002865396440027,
+   0.015121130069387298,
+   3
+  ],
+  "O class-j unmatched|eq20_rel": [
+   0.00029160629892582314,
+   0.00019060806047150981,
+   3
+  ],
+  "O class-j unmatched|flip_margin_auc_matched": [
+   -1.0340717932616827,
+   1.0909867985096828,
+   3
+  ],
+  "O class-j unmatched|flip_margin_auc_unmatched": [
+   -1.2198777299461654,
+   1.1073888253343258,
+   3
+  ],
+  "O class-j unmatched|flip_rate_at10_matched": [
+   0.9166666666666666,
+   0.046741178875295844,
+   3
+  ],
+  "O class-j unmatched|flip_rate_at10_unmatched": [
+   0.9391666666666666,
+   0.033166281458074445,
+   3
+  ],
+  "O class-j unmatched|flip_rate_at20_matched": [
+   0.965,
+   0.02484137711719548,
+   3
+  ],
+  "O class-j unmatched|flip_rate_at20_unmatched": [
+   0.9683333333333334,
+   0.020675254970146616,
+   3
+  ],
+  "O class-j unmatched|stability_jaccard": [
+   0.8049586543648212,
+   0.0513740186271807,
+   3
+  ],
+  "Random|del_auc_black": [
+   0.9726425687472026,
+   0.02609764878302758,
+   3
+  ],
+  "Random|del_auc_blur": [
+   0.9779169299205144,
+   0.0253911235280873,
+   3
+  ],
+  "Random|del_auc_mean": [
+   0.892625749707222,
+   0.06783090746979105,
+   3
+  ],
+  "Random|flip_margin_auc_matched": [
+   0.603110785932901,
+   0.16472374746463075,
+   3
+  ],
+  "Random|flip_margin_auc_unmatched": [
+   0.5534457523406794,
+   0.18684653024405962,
+   3
+  ],
+  "Random|flip_rate_at10_matched": [
+   0.015833333333333335,
+   0.0195362796228072,
+   3
+  ],
+  "Random|flip_rate_at10_unmatched": [
+   0.03395833333333333,
+   0.05916826544654756,
+   3
+  ],
+  "Random|flip_rate_at20_matched": [
+   0.061875000000000006,
+   0.044783429474593024,
+   3
+  ],
+  "Random|flip_rate_at20_unmatched": [
+   0.10541666666666666,
+   0.0935468002025226,
+   3
+  ],
+  "Saliency abs(g)|del_auc_black": [
+   0.7438879012564819,
+   0.1937266608082825,
+   3
+  ],
+  "Saliency abs(g)|del_auc_blur": [
+   0.8339552371700605,
+   0.022943821041910655,
+   3
+  ],
+  "Saliency abs(g)|del_auc_mean": [
+   0.579680028061072,
+   0.08682512815923195,
+   3
+  ],
+  "Saliency abs(g)|flip_margin_auc_matched": [
+   -0.0746986505528912,
+   0.26221085088524043,
+   3
+  ],
+  "Saliency abs(g)|flip_margin_auc_unmatched": [
+   -0.07710809991248728,
+   0.13830718356698227,
+   3
+  ],
+  "Saliency abs(g)|flip_rate_at10_matched": [
+   0.43083333333333335,
+   0.21037588988569808,
+   3
+  ],
+  "Saliency abs(g)|flip_rate_at10_unmatched": [
+   0.48,
+   0.12063304022919451,
+   3
+  ],
+  "Saliency abs(g)|flip_rate_at20_matched": [
+   0.65875,
+   0.19972920034695352,
+   3
+  ],
+  "Saliency abs(g)|flip_rate_at20_unmatched": [
+   0.6779166666666666,
+   0.13671869937762063,
+   3
+  ],
+  "Saliency abs(g)|rand_spearman": [
+   0.08461692863090124,
+   0.027360638158166254,
+   3
+  ],
+  "SmoothGrad abs(E g)|del_auc_black": [
+   0.7238626838723818,
+   0.18293656159306235,
+   3
+  ],
+  "SmoothGrad abs(E g)|del_auc_blur": [
+   0.8255125348269939,
+   0.02100279591816351,
+   3
+  ],
+  "SmoothGrad abs(E g)|del_auc_mean": [
+   0.5697658940404654,
+   0.08247394035950015,
+   3
+  ],
+  "ess": [
+   78.83848666667939,
+   21.943621522679514,
+   3
+  ],
+  "j": [
+   5.783333333333334,
+   0.12747604657244282,
+   3
+  ],
+  "k": [
+   4.153333333333333,
+   0.7080155647114091,
+   3
+  ],
+  "rank|C affine~Expected Gradients": [
+   0.7228332815335164,
+   0.03621331788010691,
+   3
+  ],
+  "rank|C affine~IG black": [
+   0.6162095589639395,
+   0.018745685667223993,
+   3
+  ],
+  "rank|C affine~O class-j matched": [
+   0.770618728393675,
+   0.03049307342193171,
+   3
+  ],
+  "rank|C pixel noise~C affine": [
+   0.2959909799247166,
+   0.2480358944697627,
+   3
+  ],
+  "rank|C pixel noise~Expected Gradients": [
+   0.4359058050851208,
+   0.21541267677764606,
+   3
+  ],
+  "rank|C pixel noise~IG black": [
+   0.07257688223107446,
+   0.2938648258746205,
+   3
+  ],
+  "rank|C pixel noise~O class-j matched": [
+   0.3065631169214388,
+   0.23494474246423544,
+   3
+  ],
+  "rank|Expected Gradients~IG black": [
+   0.5304934299726703,
+   0.033565602936133546,
+   3
+  ],
+  "rank|N Gauss full (LW)~C affine": [
+   0.7075014977667234,
+   0.0424741110573133,
+   3
+  ],
+  "rank|N Gauss full (LW)~C pixel noise": [
+   0.5014897293122919,
+   0.20321058288747593,
+   3
+  ],
+  "rank|N Gauss full (LW)~Expected Gradients": [
+   0.9194144568767099,
+   0.015155094202721707,
+   3
+  ],
+  "rank|N Gauss full (LW)~IG black": [
+   0.49827727587567344,
+   0.041713325089256126,
+   3
+  ],
+  "rank|N Gauss full (LW)~O class-j matched": [
+   0.7736974790909228,
+   0.02586848586676983,
+   3
+  ],
+  "rank|O class-j matched~Expected Gradients": [
+   0.8040016109430538,
+   0.027802998175522918,
+   3
+  ],
+  "rank|O class-j matched~IG black": [
+   0.6008107816611918,
+   0.02499497853291459,
+   3
+  ]
+ }
+}

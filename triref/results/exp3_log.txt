@@ -1,0 +1,26 @@
+[exp3] seed 0 balanced model: val=0.939 bal=0.923 shifted=0.923 {'acceptable': 0.9860139489173889, 'crack': 0.9234693646430969, 'pore': 0.8596663475036621}
+[exp3] seed 0 biased model: val=0.949 bal=0.806 shifted=0.685 {'acceptable': 0.6073926091194153, 'crack': 0.7561224102973938, 'pore': 0.6918547749519348}
+[exp3] seed 0 balanced model / balanced test: n=60  t=92s
+[exp3] seed 0 biased model / balanced test: n=60  t=159s
+[exp3] seed 0 biased model / shifted test: n=60  t=226s
+[exp3] seed 1 balanced model: val=0.932 bal=0.932 shifted=0.937 {'acceptable': 0.959365725517273, 'crack': 0.9669339060783386, 'pore': 0.8851963877677917}
+[exp3] seed 1 biased model: val=0.946 bal=0.782 shifted=0.613 {'acceptable': 0.6808721423149109, 'crack': 0.6623246669769287, 'pore': 0.49546828866004944}
+[exp3] seed 1 balanced model / balanced test: n=60  t=315s
+[exp3] seed 1 biased model / balanced test: n=60  t=383s
+[exp3] seed 1 biased model / shifted test: n=60  t=450s
+[exp3] seed 2 balanced model: val=0.941 bal=0.942 shifted=0.935 {'acceptable': 0.9601990580558777, 'crack': 0.9503968954086304, 'pore': 0.8946302533149719}
+[exp3] seed 2 biased model: val=0.939 bal=0.795 shifted=0.636 {'acceptable': 0.6199005246162415, 'crack': 0.694444477558136, 'pore': 0.5916920304298401}
+[exp3] seed 2 balanced model / balanced test: n=60  t=539s
+[exp3] seed 2 biased model / balanced test: n=60  t=606s
+[exp3] seed 2 biased model / shifted test: n=60  t=673s
+[exp3] seed 3 balanced model: val=0.916 bal=0.907 shifted=0.923 {'acceptable': 0.9642146825790405, 'crack': 0.9417773485183716, 'pore': 0.8650246858596802}
+[exp3] seed 3 biased model: val=0.954 bal=0.815 shifted=0.715 {'acceptable': 0.7862823009490967, 'crack': 0.7231869697570801, 'pore': 0.6354680061340332}
+[exp3] seed 3 balanced model / balanced test: n=60  t=762s
+[exp3] seed 3 biased model / balanced test: n=60  t=829s
+[exp3] seed 3 biased model / shifted test: n=60  t=896s
+[exp3] seed 4 balanced model: val=0.944 bal=0.940 shifted=0.939 {'acceptable': 0.9555336236953735, 'crack': 0.9485886693000793, 'pore': 0.9136545658111572}
+[exp3] seed 4 biased model: val=0.944 bal=0.826 shifted=0.690 {'acceptable': 0.709486186504364, 'crack': 0.753024160861969, 'pore': 0.6064257025718689}
+[exp3] seed 4 balanced model / balanced test: n=60  t=985s
+[exp3] seed 4 biased model / balanced test: n=60  t=1052s
+[exp3] seed 4 biased model / shifted test: n=60  t=1119s
+[exp3] finished in 1127s

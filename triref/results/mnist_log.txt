@@ -1,0 +1,7 @@
+[mnist] seed 0 test acc 0.9885
+[mnist] seed 0 done  t=95s
+[mnist] seed 1 test acc 0.9897
+[mnist] seed 1 done  t=187s
+[mnist] seed 2 test acc 0.9893
+[mnist] seed 2 done  t=278s
+[mnist] finished in 282s

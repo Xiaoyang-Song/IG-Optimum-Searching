@@ -1,0 +1,21 @@
+\begin{tabular}{lc}
+\toprule
+Ranking source & transplant AUC$\downarrow$ \\
+\midrule
+Oracle-best order & 0.387\,$\pm$\,0.002 \\
+\textbf{O hard M + soft x1 (h=0.25)} & 0.389\,$\pm$\,0.002 \\
+\textbf{O hard M + soft x1 (h=0.5)} & 0.391\,$\pm$\,0.002 \\
+\textbf{O hard M + soft x1 (h=1.0)} & 0.396\,$\pm$\,0.002 \\
+\textbf{O hard M + soft x1 (h=2.0)} & 0.399\,$\pm$\,0.002 \\
+O hard ctx (M) & 0.409\,$\pm$\,0.003 \\
+O unmatched & 0.414\,$\pm$\,0.004 \\
+Expected Gradients (explor.) & 0.521\,$\pm$\,0.006 \\
+IG zero-baseline & 0.656\,$\pm$\,0.008 \\
+Random order & 0.729\,$\pm$\,0.006 \\
+Gradient x Input & 0.848\,$\pm$\,0.004 \\
+$|$Gradient$|$ & 0.876\,$\pm$\,0.019 \\
+IG mean-baseline (mu\_N) & 0.900\,$\pm$\,0.014 \\
+N historical dist-IG & 0.901\,$\pm$\,0.016 \\
+SmoothGrad $|$E g$|$ & 0.902\,$\pm$\,0.023 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,7 @@
+_smoke/
+__pycache__/
+*.pt
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc

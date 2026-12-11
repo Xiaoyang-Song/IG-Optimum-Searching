@@ -1,0 +1,12 @@
+\begin{tabular}{llcc}
+\toprule
+Method (margin $z_{crack}-z_{pore}$) & model/test & mask share & bg share \\
+\midrule
+\textbf{O pore unmatched} & balanced model/balanced & 0.26\,$\pm$\,0.04 & 0.31\,$\pm$\,0.06 \\
+\textbf{O pore matched} & balanced model/balanced & 0.40\,$\pm$\,0.02 & 0.13\,$\pm$\,0.03 \\
+\textbf{O pore exact counterfactual} & balanced model/balanced & 0.90\,$\pm$\,0.01 & 0.00\,$\pm$\,0.00 \\
+Gradient x Input & balanced model/balanced & 0.21\,$\pm$\,0.01 & 0.13\,$\pm$\,0.02 \\
+IG black & balanced model/balanced & 0.24\,$\pm$\,0.02 & 0.15\,$\pm$\,0.03 \\
+Expected Gradients & balanced model/balanced & 0.26\,$\pm$\,0.04 & 0.32\,$\pm$\,0.07 \\
+\bottomrule
+\end{tabular}

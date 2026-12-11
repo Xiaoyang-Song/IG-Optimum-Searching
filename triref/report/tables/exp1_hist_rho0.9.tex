@@ -1,0 +1,16 @@
+\begin{tabular}{lccccc}
+\toprule
+Method & cosine$\uparrow$ & top-1$\uparrow$ & irrelevant share$\downarrow$ & gated-$x_4$ share$\downarrow$ & shift AUROC \\
+\midrule
+\textbf{N dist-IG (Gauss full)} & 0.99\,$\pm$\,0.00 & 0.98\,$\pm$\,0.01 & 0.11\,$\pm$\,0.01 & 0.03\,$\pm$\,0.01 & 0.77\,$\pm$\,0.01 \\
+\textbf{N dist-IG (Gauss diag)} & 0.99\,$\pm$\,0.00 & 0.97\,$\pm$\,0.01 & 0.11\,$\pm$\,0.01 & 0.03\,$\pm$\,0.00 & 0.77\,$\pm$\,0.01 \\
+\textbf{N dist-IG (empirical)} & 0.99\,$\pm$\,0.00 & 0.98\,$\pm$\,0.01 & 0.11\,$\pm$\,0.01 & 0.03\,$\pm$\,0.00 & 0.77\,$\pm$\,0.01 \\
+IG mean-baseline & 0.99\,$\pm$\,0.00 & 0.98\,$\pm$\,0.01 & 0.11\,$\pm$\,0.01 & 0.03\,$\pm$\,0.00 & 0.77\,$\pm$\,0.01 \\
+IG zero-baseline & 0.46\,$\pm$\,0.02 & 0.51\,$\pm$\,0.02 & 0.50\,$\pm$\,0.01 & 0.08\,$\pm$\,0.00 & 0.75\,$\pm$\,0.01 \\
+Expected Gradients (explor.) & 0.25\,$\pm$\,0.01 & 0.13\,$\pm$\,0.01 & 0.62\,$\pm$\,0.01 & 0.13\,$\pm$\,0.00 & 0.55\,$\pm$\,0.01 \\
+Pooled reference (N+C+O) & 0.33\,$\pm$\,0.01 & 0.13\,$\pm$\,0.01 & 0.66\,$\pm$\,0.01 & 0.16\,$\pm$\,0.01 & 0.59\,$\pm$\,0.02 \\
+Gradient x Input & 0.47\,$\pm$\,0.03 & 0.90\,$\pm$\,0.01 & 0.18\,$\pm$\,0.01 & 0.01\,$\pm$\,0.00 & 0.71\,$\pm$\,0.01 \\
+Gradient x (x - mu\_N) & 0.98\,$\pm$\,0.00 & 0.95\,$\pm$\,0.01 & 0.13\,$\pm$\,0.01 & 0.03\,$\pm$\,0.00 & 0.81\,$\pm$\,0.01 \\
+z-score (no model) & 0.69\,$\pm$\,0.02 & 0.61\,$\pm$\,0.03 & 0.43\,$\pm$\,0.02 & 0.40\,$\pm$\,0.02 & 1.00\,$\pm$\,0.00 \\
+\bottomrule
+\end{tabular}
